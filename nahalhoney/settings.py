@@ -27,6 +27,18 @@ SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY') or 'django-insecure-bw)bh2y%urs
 DEBUG = os.environ.get('DJANGO_DEBUG', '1') == '1'
 
 ALLOWED_HOSTS = [h for h in os.environ.get('DJANGO_ALLOWED_HOSTS', 'localhost,127.0.0.1').split(',') if h]
+# Online (Vercel, or any host with DATABASE_URL set): accept *.vercel.app addresses and the SITE_URL address.
+ON_VERCEL = bool(os.environ.get('VERCEL') or os.environ.get('DATABASE_URL') or os.environ.get('POSTGRES_URL'))
+if os.environ.get('SITE_URL'):
+    from urllib.parse import urlparse as _urlparse
+    _site_host = _urlparse(os.environ['SITE_URL']).hostname
+    if _site_host:
+        ALLOWED_HOSTS.append(_site_host)
+if ON_VERCEL:
+    ALLOWED_HOSTS += ['.vercel.app']
+    for _var in ('VERCEL_URL', 'VERCEL_BRANCH_URL', 'VERCEL_PROJECT_PRODUCTION_URL'):
+        if os.environ.get(_var):
+            ALLOWED_HOSTS.append(os.environ[_var])
 
 
 # Application definition
@@ -43,6 +55,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
+    'whitenoise.middleware.WhiteNoiseMiddleware',  # serves /static/ files on Vercel
     'django.middleware.gzip.GZipMiddleware',  # smaller pages = faster loading (a Google ranking signal)
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
@@ -75,7 +88,9 @@ WSGI_APPLICATION = 'nahalhoney.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/5.2/ref/settings/#databases
 
-# MySQL / MariaDB. Override any value with environment variables.
+# Online (Vercel): Neon Postgres through DATABASE_URL (or POSTGRES_URL), set by the Neon integration.
+# On your computer: MySQL / MariaDB, with any value overridable through DB_* environment variables.
+_db_url = os.environ.get('DATABASE_URL') or os.environ.get('POSTGRES_URL')
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.mysql',
@@ -90,6 +105,24 @@ DATABASES = {
         },
     }
 }
+if _db_url:
+    from urllib.parse import parse_qs, unquote, urlparse
+    _u = urlparse(_db_url)
+    _q = {k: v[0] for k, v in parse_qs(_u.query).items()}
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.postgresql',
+            'NAME': unquote(_u.path.lstrip('/')),
+            'USER': unquote(_u.username or ''),
+            'PASSWORD': unquote(_u.password or ''),
+            'HOST': _u.hostname or '',
+            'PORT': str(_u.port or 5432),
+            'OPTIONS': {'sslmode': _q.get('sslmode', 'require')},
+            'CONN_HEALTH_CHECKS': True,
+            # Neon's pooled address doesn't support server-side cursors.
+            'DISABLE_SERVER_SIDE_CURSORS': True,
+        }
+    }
 
 
 # Password validation
@@ -129,6 +162,8 @@ USE_TZ = True
 STATIC_URL = 'static/'
 STATICFILES_DIRS = [BASE_DIR / 'static']
 STATIC_ROOT = BASE_DIR / 'staticfiles'
+# Serve static files straight from STATICFILES_DIRS, so no collectstatic step is needed on Vercel.
+WHITENOISE_USE_FINDERS = True
 
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
@@ -146,6 +181,8 @@ if not DEBUG:
     SECURE_HSTS_INCLUDE_SUBDOMAINS = True
     SESSION_COOKIE_SECURE = CSRF_COOKIE_SECURE = True
     CSRF_TRUSTED_ORIGINS = [o for o in [os.environ.get('SITE_URL', '')] if o]
+    if ON_VERCEL:
+        CSRF_TRUSTED_ORIGINS += ['https://*.vercel.app']
     CONN_MAX_AGE = 60
 
 # Default primary key field type
