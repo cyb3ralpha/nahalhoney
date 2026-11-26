@@ -1,0 +1,483 @@
+{% load static humanize %}<!DOCTYPE html>
+<html lang="en-PK">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- SEO: Google result title (~60 characters) and description (~155 characters). Edit them here. -->
+  <title>Nahal Honey | Sidr (Beri), Phulai &amp; Palosa Honey Pakistan</title>
+  <meta name="description" content="Buy Sidr (Beri), Phulai and Palosa honey online from Nahal Honey, Peshawar. 250g, 500g &amp; 1kg jars at current prices. Cash on Delivery across Pakistan.">
+  <link rel="canonical" href="{{ canonical }}">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#FFD000">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Nahal Honey">
+  <meta property="og:title" content="Nahal Honey | Sidr (Beri), Phulai &amp; Palosa Honey Pakistan">
+  <meta property="og:description" content="Buy Sidr (Beri), Phulai and Palosa honey online from Nahal Honey, Peshawar. 250g, 500g &amp; 1kg jars at current prices. Cash on Delivery across Pakistan.">
+  <meta property="og:url" content="{{ canonical }}">
+{% if slides %}  <meta property="og:image" content="{{ base }}{{ slides.0.image.url }}">
+  <meta property="og:image:width" content="1920">
+  <meta property="og:image:height" content="1080">
+  <meta property="og:image:alt" content="{{ slides.0.title }} – Nahal Honey">
+{% else %}  <meta property="og:image" content="{{ base }}{% static 'images/logo.jpeg' %}">
+{% endif %}  <meta property="og:locale" content="en_PK">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Nahal Honey | Sidr (Beri), Phulai &amp; Palosa Honey Pakistan">
+  <meta name="twitter:description" content="Buy Sidr (Beri), Phulai and Palosa honey online from Nahal Honey, Peshawar. 250g, 500g &amp; 1kg jars at current prices. Cash on Delivery across Pakistan.">
+  <meta name="twitter:image" content="{% if slides %}{{ base }}{{ slides.0.image.url }}{% else %}{{ base }}{% static 'images/logo.jpeg' %}{% endif %}">
+  <meta name="geo.region" content="PK-KP">
+  <meta name="geo.placename" content="Peshawar">
+  <link rel="icon" href="{% static 'images/favicon.ico' %}?v=2" sizes="any">
+  <link rel="apple-touch-icon" href="{% static 'images/apple-touch-icon.png' %}">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}?v={{ v }}">
+  <script type="application/ld+json">{{ schema }}</script>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header class="header">
+  <div class="announce">
+    <div class="marquee">
+      {% for i in "12" %}
+      <div class="marquee-track"{% if forloop.last %} aria-hidden="true"{% endif %}>
+        <svg class="ann-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg> <b class="hl">Cash on Delivery All over Pakistan.</b>
+        <span class="sep">|</span> <svg class="ann-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg> For any queries:
+        <span class="tag">0313 9112119</span>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  <div class="header-bar wrap">
+    <a href="#hero" class="brand" aria-label="Nahal Honey">
+      <img src="{% static 'images/logo.jpeg' %}" alt="Nahal Honey — Pure & Natural">
+    </a>
+    <nav class="pill-nav" id="pillNav">
+      <a href="#hero" class="active">Home</a>
+      <a href="#products">Shop</a>
+      <a href="#about">About</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#return-policy">Return Policy</a>
+    </nav>
+    <div class="header-actions">
+      <button class="cart-btn" data-open-cart>
+        <span class="cart-icon">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 10a4 4 0 0 1-8 0"/><path d="M3.103 6.034h17.794"/><path d="M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z"/></svg>
+          <span class="cart-count" hidden></span>
+        </span>
+        <span class="hide-xs">Cart</span>
+      </button>
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle Navigation Menu">
+        <svg class="i-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+        <svg class="i-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobileNav">
+    <a href="#hero" class="active">Home</a>
+    <a href="#products">Shop</a>
+    <a href="#about">About</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#return-policy">Return Policy</a>
+  </nav>
+</header>
+
+<main>
+<!-- ============ HERO ============ -->
+<section id="hero" class="hero-wrap">
+  <div class="hero">
+    <div class="hero-slides">
+      {% for s in slides %}
+      <div class="hero-slide{% if forloop.first %} active{% endif %}" data-title="{{ s.title }}" data-desc="{{ s.description }}">
+        <img class="hero-img" src="{{ s.image.url }}" alt="{{ s.title }}" width="1920" height="1080" {% if forloop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %}>
+        <div class="hero-shade"></div>
+      </div>
+      {% empty %}
+      <div class="hero-slide active" data-title="Golden Goodness" data-desc="Browse our honey varieties, compare jar sizes and order online with Cash on Delivery.">
+        <img class="hero-img" src="{% static 'images/logo.jpeg' %}" alt="">
+        <div class="hero-shade"></div>
+      </div>
+      {% endfor %}
+    </div>
+    <div class="hero-content wrap">
+      <div class="hero-text" id="heroText">
+        <h1 class="hero-kicker">Nahal Honey · Sidr (Beri), Phulai &amp; Palosa Honey from Peshawar</h1>
+        <div class="hero-title" id="heroTitle">{{ slides.0.title|default:"Golden Goodness" }}</div>
+        <p id="heroDesc">{{ slides.0.description|default:"Browse our honey varieties, compare jar sizes and order online with Cash on Delivery." }}</p>
+      </div>
+      <a href="#products" class="btn-white">Explore Items
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </a>
+    </div>
+    {% if slides|length > 1 %}
+    <div class="hero-controls wrap">
+      <button class="glass-btn" data-hero="prev" aria-label="Previous Slide"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m15 18-6-6 6-6"/></svg></button>
+      <div class="hero-dots">{% for s in slides %}<button class="{% if forloop.first %}active{% endif %}" aria-label="Go to slide {{ forloop.counter }}"></button>{% endfor %}</div>
+      <button class="glass-btn" data-hero="next" aria-label="Next Slide"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m9 18 6-6-6-6"/></svg></button>
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+<!-- ============ PRODUCTS ============ -->
+<section id="products" class="section bordered">
+  <div class="wrap">
+    <div class="center mb-12">
+      <h2 class="display">Shop Our Varieties</h2>
+      <p class="lead">Browse the Nahal Honey collection, compare the available jar sizes and choose the one that suits you.</p>
+    </div>
+    <div class="toolbar">
+      <div class="search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+        <input type="text" id="search" placeholder="Search items..." aria-label="Search items">
+      </div>
+      <div class="sort">
+        <select id="sort" aria-label="Sort">
+          <option value="featured">Sort by: Featured</option>
+          <option value="low-to-high">Price: Low to High</option>
+          <option value="high-to-low">Price: High to Low</option>
+        </select>
+      </div>
+    </div>
+    <div class="cat-tabs" id="catTabs"></div>
+    <div id="productRows"></div>
+  </div>
+</section>
+
+<!-- ============ TRUST ============ -->
+<section class="trust">
+  <div class="trust-glow"></div>
+  <div class="wrap trust-inner">
+    <div class="stars">★★★★★</div>
+    <h2>Trusted by {% if site.happy_customers %}More Than <br class="br-md"><span>{{ site.happy_customers }}</span> Satisfied Clients{% else %}Families <br class="br-md"><span>All Over Pakistan</span>{% endif %}</h2>
+    <p>Order Nahal honey online and pay when it arrives. Compare varieties and jar sizes, and contact us any time before ordering.</p>
+    <div class="trust-grid">
+      <div class="trust-card">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></svg>
+        <h3>{{ site.happy_customers|default:"COD" }}</h3><span>{% if site.happy_customers %}Happy Customers{% else %}Nationwide Delivery{% endif %}</span>
+      </div>
+      <div class="trust-card">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg>
+        <h3>{% if site.rating %}{{ site.rating }}{% elif review_count %}{{ review_avg }}/5{% else %}{{ store.products|length }}{% endif %}</h3><span>{% if site.rating or review_count %}Average Rating{% else %}Honey Varieties{% endif %}</span>
+      </div>
+      <div class="trust-card">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"/><circle cx="12" cy="8" r="6"/></svg>
+        <h3>Multiple</h3><span>Jar Sizes</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section id="about" class="section-sm bordered">
+  <div class="wrap">
+    <div class="bar mb-12">
+      <div class="bar-title">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v16"/><path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z"/></svg>
+        <h2>Our Roots</h2>
+      </div>
+      <i class="bar-note">Nahal's Journey</i>
+    </div>
+    <div class="about-grid">
+      <div class="about-text">
+        <h3>A Focused Range of Honey, Clearly Priced</h3>
+        <p>Nahal — from “Nahl”, the Arabic word for the honey bee — is a honey brand offering a selection of honey varieties and jar sizes. We want customers to be able to compare products, understand what they are buying and see current prices before ordering.</p>
+      </div>
+      <div class="book-holder">
+        <div class="book" id="bookClosed" role="button" tabindex="0" aria-label="Open the Our Journey diary">
+          <div class="book-spine"></div>
+          <div class="book-strap"></div>
+          <div class="book-head">
+            <span>Our Journey</span>
+            <svg class="book-bee" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 20.66 7v10L12 22l-8.66-5V7z"/><path d="M12 7.5 16 9.8v4.4L12 16.5l-4-2.3V9.8z"/></svg>
+            <h4>Nahal Honey</h4>
+            <div class="book-line"></div>
+          </div>
+          <div class="book-foot"><span>Click to Open Book 📖</span></div>
+          <span class="book-ribbon" aria-hidden="true"></span>
+        </div>
+        <div class="book-open" id="bookOpen" hidden>
+          <span class="book-ribbon" aria-hidden="true"></span>
+          <div class="diary-paper">
+          <div class="book-open-head"><span>Our Journey · Nahal Honey</span>
+            <button id="bookClose" title="Close Book" aria-label="Close Book"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+          <div class="book-page" id="bookPage">
+            <div class="page" data-title="Our Honey Collection">Our collection currently includes {% for p in store.products %}{{ p.name }}{% if not forloop.last %}{% if forloop.revcounter == 2 %} and {% else %}, {% endif %}{% endif %}{% endfor %}, each in several jar sizes.</div>
+            <div class="page" data-title="Product Information">Every product shows its jar sizes and current prices. We share sourcing and quality details only where they have been confirmed by our team.</div>
+            <div class="page" data-title="Get in Touch">Questions about an order or a product? Call or WhatsApp us on 0313 9112119, or email info@nahalhoney.com.</div>
+            <h4 id="pageTitle"></h4>
+            <p id="pageText"></p>
+          </div>
+          <div class="book-nav">
+            <button id="pagePrev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m15 18-6-6 6-6"/></svg> Previous</button>
+            <span id="pageNum"></span>
+            <button id="pageNext">Next <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m9 18 6-6-6-6"/></svg></button>
+          </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRICES & FAQ (server-rendered so every search engine can read it) ============ -->
+<section id="prices" class="section-sm bordered">
+  <div class="wrap">
+    <div class="bar mb-12">
+      <div class="bar-title">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2H2v10l9.29 9.29a1 1 0 0 0 1.42 0l8.58-8.58a1 1 0 0 0 0-1.42z"/><circle cx="7" cy="7" r="1.5"/></svg>
+        <h2>Honey Prices in Pakistan</h2>
+      </div>
+      <i class="bar-note">Updated with our current prices</i>
+    </div>
+    <div class="price-grid">
+      <div class="price-card">
+        <table class="price-table">
+          <caption>Nahal Honey price list (PKR) · Cash on Delivery all over Pakistan</caption>
+          <thead><tr><th scope="col">Honey</th><th scope="col">Jar size</th><th scope="col">Price</th></tr></thead>
+          <tbody>
+            {% for p in store.products %}{% for v in p.variants %}
+            <tr{% if forloop.first %} class="pt-first"{% endif %}>
+              {% if forloop.first %}<th scope="rowgroup" rowspan="{{ p.variants|length }}"><a href="?product={{ p.id }}#products">{{ p.name }}</a>{% if p.urdu %}<span class="urdu" lang="ur" dir="rtl">{{ p.urdu }}</span>{% endif %}</th>{% endif %}
+              <td>{{ v.weight }}</td>
+              <td>{% if v.old %}<s>Rs {{ v.old|intcomma }}</s> {% endif %}<b>Rs {{ v.price|intcomma }}</b>{% if v.oos %} <em class="pt-oos">Out of stock</em>{% endif %}</td>
+            </tr>
+            {% endfor %}{% endfor %}
+          </tbody>
+        </table>
+        <p class="price-note">Delivery is {% if store.free_over %}free on orders of Rs {{ store.free_over|intcomma }} or more; otherwise {% endif %}the charge is shown in your cart before you confirm the order.</p>
+      </div>
+
+      <div class="faq">
+        <h3>Frequently Asked Questions</h3>
+        <details open>
+          <summary>Which honey does Nahal Honey sell?</summary>
+          <p>We currently sell {% for p in store.products %}{{ p.name }}{% if not forloop.last %}{% if forloop.revcounter == 2 %} and {% else %}, {% endif %}{% endif %}{% endfor %}. Each variety comes in several jar sizes, listed in the price table.</p>
+        </details>
+        <details>
+          <summary>What is the price of Sidr (Beri), Phulai and Palosa honey?</summary>
+          <p>{% for p in store.products %}{{ p.name }}: {% for v in p.variants %}Rs {{ v.price|intcomma }} for {{ v.weight }}{% if not forloop.last %}, {% endif %}{% endfor %}.{% if not forloop.last %} {% endif %}{% endfor %}</p>
+        </details>
+        <details>
+          <summary>Do you deliver all over Pakistan?</summary>
+          <p>Yes. We deliver to cities across Pakistan and you pay with Cash on Delivery when the parcel arrives. The delivery charge is shown in your cart before you place the order{% if store.free_over %}, and delivery is free on orders of Rs {{ store.free_over|intcomma }} or more{% endif %}.</p>
+        </details>
+        <details>
+          <summary>How do I order honey online?</summary>
+          <p>Choose a honey and jar size, tap <b>Add</b>, open the cart and enter your name, phone number, city and address. Confirm the order and you receive an order number. You can also order on WhatsApp at <a href="https://wa.me/923139112119">0313 9112119</a>.</p>
+        </details>
+        <details>
+          <summary>Where is Nahal Honey located?</summary>
+          <p>We are at the International Honey Market, Tarnab Farm, G.T. Road, Peshawar. Call or WhatsApp <a href="tel:03139112119">0313 9112119</a>.</p>
+        </details>
+        <details>
+          <summary>How should I store honey?</summary>
+          <p>Keep the jar tightly closed at room temperature, away from direct sunlight and moisture, and use a dry spoon. Honey can crystallise in cold weather; placing the closed jar in warm water makes it runny again.</p>
+        </details>
+        <details>
+          <summary>What if my order arrives damaged?</summary>
+          <p>Please check your parcel on delivery. If an item is incorrect, damaged or leaking, contact us with your order number and a photo and we will review it. See our <a href="#return-policy">return policy</a>.</p>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ REVIEWS ============ -->
+<section id="reviews" class="rv-section">
+  <div class="rv-panel">
+    <div class="trust-glow"></div>
+    <div class="rv-head">
+      <h2>Reviews</h2>
+      <p class="rv-script">What Our Customers Are Saying</p>
+    </div>
+
+    <div class="rv-slider" id="rvSlider">
+      <div class="rv-track">
+        {% for r in reviews %}
+        <article class="rv-slide">
+          <div class="rv-card">
+            <span class="r-avatar">{{ r.name|first|upper }}</span>
+            <div class="rv-top">
+              <div class="rv-who"><b>{{ r.name }}</b><small>{% if r.city %}{{ r.city }} · {% endif %}{{ r.created_at|date:"M Y" }}</small></div>
+              <div class="rv-stars" aria-label="{{ r.rating }} out of 5">{% for i in "12345" %}<span class="{% if forloop.counter <= r.rating %}on{% endif %}">★</span>{% endfor %}</div>
+            </div>
+            <p class="rv-text">{{ r.text }}</p>
+          </div>
+        </article>
+        {% empty %}
+        <article class="rv-slide">
+          <div class="rv-card rv-card-empty">
+            <span class="r-avatar">★</span>
+            <div class="rv-top"><div class="rv-who"><b>Be the first</b></div></div>
+            <p class="rv-text">No reviews yet. Tried our honey? Your review could be the first one here.</p>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+    {% if reviews|length > 1 %}<div class="rv-dots" id="rvDots">{% for r in reviews %}<button class="{% if forloop.first %}active{% endif %}" aria-label="Show review {{ forloop.counter }}"></button>{% endfor %}</div>{% endif %}
+
+    <button class="rv-write" data-open-review>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.17 6.81a1 1 0 0 0-3.99-3.99L3.84 16.17a2 2 0 0 0-.5.83l-1.32 4.35a.5.5 0 0 0 .62.62l4.35-1.32a2 2 0 0 0 .83-.5z"/></svg>
+      Write a Review
+    </button>
+  </div>
+</section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="wrap footer-grid">
+    <div>
+      <img class="footer-logo" src="{% static 'images/logo.jpeg' %}" alt="Nahal Honey" width="76" height="64" loading="lazy">
+      <p>Nahal Honey offers a focused range of honey varieties in several jar sizes, delivered across Pakistan with Cash on Delivery.</p>
+      <div class="f-social">
+        <!-- Instagram: replace YOUR_USERNAME with your username -->
+        <a href="https://www.instagram.com/YOUR_USERNAME/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M7.03.084c-1.277.06-2.149.264-2.91.563a5.88 5.88 0 0 0-2.124 1.388A5.88 5.88 0 0 0 .617 4.162c-.296.764-.496 1.637-.552 2.914C.009 8.354-.004 8.764.003 12.022c.006 3.259.02 3.667.082 4.947.061 1.277.264 2.149.564 2.911a5.88 5.88 0 0 0 1.388 2.123 5.86 5.86 0 0 0 2.129 1.38c.763.295 1.636.496 2.913.552 1.278.056 1.689.069 4.946.063 3.258-.006 3.668-.021 4.948-.081 1.28-.061 2.147-.266 2.91-.564a5.88 5.88 0 0 0 2.122-1.388 5.86 5.86 0 0 0 1.38-2.128c.295-.763.496-1.636.552-2.913.056-1.281.069-1.69.063-4.948-.006-3.258-.021-3.667-.082-4.946-.061-1.28-.264-2.149-.563-2.912a5.88 5.88 0 0 0-1.388-2.123A5.86 5.86 0 0 0 19.838.617C19.074.321 18.202.12 16.924.064 15.647.009 15.236-.005 11.977.001 8.718.008 8.31.022 7.03.084m.14 21.693c-1.17-.051-1.805-.245-2.228-.408a3.74 3.74 0 0 1-1.382-.895 3.73 3.73 0 0 1-.9-1.378c-.164-.423-.362-1.058-.417-2.228-.06-1.264-.072-1.644-.079-4.848-.007-3.204.005-3.583.061-4.848.05-1.169.246-1.805.408-2.228.216-.561.476-.96.895-1.382a3.73 3.73 0 0 1 1.378-.9c.423-.165 1.058-.361 2.227-.417 1.266-.06 1.645-.072 4.848-.079 3.203-.007 3.584.005 4.85.061 1.168.05 1.805.244 2.227.408.561.216.96.475 1.382.895.422.419.682.818.9 1.379.166.422.362 1.056.417 2.226.06 1.266.074 1.645.08 4.848.005 3.203-.006 3.583-.061 4.848-.051 1.17-.245 1.806-.408 2.23a3.73 3.73 0 0 1-.896 1.38 3.73 3.73 0 0 1-1.378.9c-.422.165-1.058.362-2.226.417-1.266.06-1.645.072-4.85.079-3.204.007-3.582-.006-4.848-.061M16.953 5.586a1.44 1.44 0 1 0 1.437-1.442 1.44 1.44 0 0 0-1.437 1.442M5.839 12.012a6.16 6.16 0 1 0 12.32-.024 6.16 6.16 0 0 0-12.32.024M8 12.008a4 4 0 1 1 4.008 3.992A4 4 0 0 1 8 12.008"/></svg></a>
+        <!-- Tiktok: replace YOUR_USERNAME with your username -->
+        <a href="https://www.tiktok.com/@YOUR_USERNAME" target="_blank" rel="noopener noreferrer" aria-label="TikTok" title="TikTok"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a>
+        <!-- Facebook: replace YOUR_USERNAME with your username -->
+        <a href="https://www.facebook.com/YOUR_USERNAME" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.7 8.7 0 0 1 1.141.195v3.325a9 9 0 0 0-.653-.036 27 27 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.7 1.7 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647"/></svg></a>
+        <a href="https://wa.me/923139112119" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.83 9.83 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.8 11.8 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.304-1.654a11.9 11.9 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.8 11.8 0 0 0-3.48-8.413"/></svg></a>
+      </div>
+    </div>
+    <div>
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#products">Shop Collections</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#prices">Honey Prices &amp; FAQ</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Get in Touch</h4>
+      <ul class="footer-contact">
+        <li><span class="f-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg></span><a href="https://www.google.com/maps/search/?api=1&amp;query=International%20Honey%20Market%2C%20Tarnab%20Farm%20G.T.%20Road%20Peshawar" target="_blank" rel="noopener noreferrer">International Honey Market, Tarnab Farm G.T. Road Peshawar</a></li>
+        <li><span class="f-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span><span><a href="tel:03139112119" dir="ltr">0313 9112119</a></span></li>
+        <li><span class="f-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span><a href="mailto:nahalhoney@gmail.com">nahalhoney@gmail.com</a></li>
+      </ul>
+    </div>
+  </div>
+  <div id="return-policy" class="wrap policy">
+    <h4>Return Policy</h4>
+    <p>Please inspect your order when it arrives. If an item is incorrect, damaged or leaking, contact us on 0313 9112119 or WhatsApp with your order number and a photo, and we will review the claim and explain the available resolution.</p>
+  </div>
+  <div class="wrap footer-bottom">
+    <p>© <span id="year"></span> Nahal Honey. All rights reserved.</p>
+  </div>
+</footer>
+
+<!-- ============ QUICK VIEW ============ -->
+<div class="modal" id="quickView" hidden>
+  <div class="modal-box qv">
+    <button class="modal-x" data-close-modal aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    <div class="qv-grid" id="qvBody"></div>
+  </div>
+</div>
+
+<!-- ============ WRITE A REVIEW ============ -->
+<div class="modal" id="reviewModal" hidden>
+  <div class="modal-box co">
+    <button class="modal-x sq" data-close-modal aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    <form class="review-form" id="reviewForm" novalidate>
+      <h3 class="co-title">Write a Review</h3>
+      <p class="co-sub">Tried our honey? Tell others what you think. Reviews appear after approval.</p>
+      <div class="field"><label>Your Rating</label>
+        <div class="star-pick" role="radiogroup" aria-label="Rating">
+          {% for i in "54321" %}<input type="radio" name="rating" id="star{{ i }}" value="{{ i }}"{% if i == "5" %} checked{% endif %}><label for="star{{ i }}" title="{{ i }} star{{ i|pluralize }}">★</label>{% endfor %}
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="field"><label for="rvName">Name</label><input id="rvName" name="name" maxlength="80" required placeholder="e.g. Ayesha Khan"></div>
+        <div class="field"><label for="rvCity">City <small>(optional)</small></label><input id="rvCity" name="city" maxlength="80" placeholder="e.g. Peshawar"></div>
+      </div>
+      <div class="field"><label for="rvText">Your Review</label><textarea id="rvText" name="text" rows="4" maxlength="1000" required placeholder="How was the taste, quality and delivery?"></textarea></div>
+      <input type="text" name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+      <div class="co-error" id="rvError" hidden></div>
+      <button type="submit" class="btn-dark block" id="rvSubmit">Submit Review</button>
+    </form>
+    <div class="co-success" id="reviewDone" hidden>
+      <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.801 10A10 10 0 1 1 17 3.335"/><path d="m9 11 3 3L22 4"/></svg>
+      <h3>Thank you!</h3>
+      <p>Your review has been received and will appear on the website after it is approved.</p>
+      <button class="btn-dark" data-close-modal>Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ CART DRAWER ============ -->
+<div class="drawer-wrap" id="cartDrawer" hidden>
+  <div class="drawer-overlay" data-close-cart></div>
+  <aside class="drawer">
+    <div class="bar drawer-head">
+      <div class="bar-title">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 10a4 4 0 0 1-8 0"/><path d="M3.103 6.034h17.794"/><path d="M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z"/></svg>
+        <h2>Shopping Cart</h2>
+      </div>
+      <button class="round-btn" data-close-cart aria-label="Close cart"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="drawer-body" id="cartItems"></div>
+    <div class="drawer-foot" id="cartFoot" hidden>
+      <div class="row"><span>Subtotal:</span><span id="cartSubtotal"></span></div>
+      <div class="row"><span>Delivery Charge:</span><span id="cartDelivery"></span></div>
+      <div class="divider"></div>
+      <div class="row total"><span>Total:</span><span id="cartTotal"></span></div>
+      <button class="btn-dark block" id="openCheckout">Checkout</button>
+    </div>
+  </aside>
+</div>
+
+<!-- ============ CHECKOUT ============ -->
+<div class="modal" id="checkout" hidden>
+  <div class="modal-box co">
+    <button class="modal-x sq" data-close-modal aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    <div id="checkoutForm">
+      <h3 class="co-title">Checkout</h3>
+      <p class="co-sub">Enter delivery information below to complete your order.</p>
+      <div class="co-error" id="coError" hidden></div>
+      <form id="orderForm" class="co-form">
+        <div class="field"><label>Full Name</label><input name="full_name" required placeholder="e.g. Ahmed Khan"></div>
+        <div class="grid-2">
+          <div class="field"><label>Email</label><input type="email" name="email" placeholder="nahalfoods@gmail.com"></div>
+          <div class="field"><label>Phone Number</label><input type="tel" name="phone" required placeholder="+92 313 9112119"></div>
+        </div>
+        <div class="grid-3">
+          <div class="field span-2"><label>Shipping Address</label><input name="address" required placeholder="Street 4, Sector G-9"></div>
+          <div class="field"><label>City</label><input name="city" required placeholder="Peshawar"></div>
+        </div>
+        <div class="co-foot">
+          <div><span class="co-due">Total Due:</span><span class="co-total" id="coTotal" dir="ltr"></span></div>
+          <button type="submit" class="btn-amber" id="placeOrder">Confirm Order (Cash on Delivery)</button>
+        </div>
+      </form>
+    </div>
+    <div class="co-success" id="checkoutDone" hidden>
+      <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.801 10A10 10 0 1 1 17 3.335"/><path d="m9 11 3 3L22 4"/></svg>
+      <h3>Order Placed Successfully!</h3>
+      <p>Thank you for choosing Nahal Honey! Your order <b id="doneNumber"></b> has been saved, and we will contact you shortly regarding delivery.</p>
+      <button class="btn-dark" data-close-modal>Back to Home</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ WHATSAPP ============ -->
+<a class="wa" href="https://wa.me/923139112119?text={{ 'Hello! I am on the Nahal Honey website and have a few questions about ordering your honey. Are you available to help?'|urlencode }}" target="_blank" rel="noopener noreferrer" aria-label="Contact us on WhatsApp">
+  <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.8 4.9-1.3A10 10 0 1 0 12 2zm5.6 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5-4.5-.2-.2-1.2-1.6-1.2-3s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.1.1.7-.1 1.4z"/></svg>
+</a>
+<div class="wa-chat" id="waChat" role="status" aria-live="polite">
+  <button class="wa-chat-x" id="waChatClose" aria-label="Close message">×</button>
+  <a class="wa-chat-body" href="https://wa.me/923139112119" target="_blank" rel="noopener noreferrer">
+    <span class="wa-chat-avatar"><img src="{% static 'images/logo.jpeg' %}" alt=""><i></i></span>
+    <span class="wa-chat-msg">
+      <small>Nahal Honey · <em>online</em></small>
+      <span class="wa-typing" aria-hidden="true"><i></i><i></i><i></i></span>
+      <b class="wa-chat-text">Hey, How can I help you? 👋</b>
+    </span>
+  </a>
+</div>
+
+{{ store|json_script:"store-data" }}
+<script src="{% static 'js/main.js' %}?v={{ v }}"></script>
+</body>
+</html>

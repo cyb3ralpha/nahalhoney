@@ -1,0 +1,492 @@
+{% load static humanize %}<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="robots" content="noindex">
+  <title>{% if login_form %}Sign in{% else %}Dashboard{% endif %} · Nahal Honey Admin</title>
+  <link rel="icon" href="{% static 'images/favicon.ico' %}?v=2" sizes="any">
+  <link rel="apple-touch-icon" href="{% static 'images/apple-touch-icon.png' %}">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}?v={{ v }}">
+</head>
+<body class="admin{% if login_form %} login-page{% endif %}">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><path d="M3.3 7 12 12l8.7-5"/></symbol>
+  <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 17.5v-11"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.09-3.09a2 2 0 0 0-2.82 0L6 21"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M21.17 6.81a1 1 0 0 0-3.99-3.99L3.84 16.17a2 2 0 0 0-.5.83l-1.32 4.35a.5.5 0 0 0 .62.62l4.35-1.32a2 2 0 0 0 .83-.5z"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M11.53 2.3a.53.53 0 0 1 .95 0l2.31 4.68a2.12 2.12 0 0 0 1.6 1.16l5.16.76a.53.53 0 0 1 .3.9l-3.74 3.64a2.12 2.12 0 0 0-.61 1.88l.88 5.14a.53.53 0 0 1-.77.56l-4.62-2.43a2.12 2.12 0 0 0-1.97 0L6.4 21.01a.53.53 0 0 1-.77-.56l.88-5.14a2.12 2.12 0 0 0-.61-1.88L2.16 9.8a.53.53 0 0 1 .3-.9l5.16-.76a2.12 2.12 0 0 0 1.6-1.16z"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c4.97 0 8.53 3.62 9.94 6.65a1 1 0 0 1 0 .7 10.75 10.75 0 0 1-1.44 2.49"/><path d="M14.08 14.16a3 3 0 0 1-4.24-4.24"/><path d="M17.48 17.5A10.75 10.75 0 0 1 2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 4.45-5.14"/><path d="m2 2 20 20"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m17 8-5-5-5 5"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+</svg>
+
+{% if login_form %}
+<!-- ======================= SIGN IN ======================= -->
+<div class="login">
+  <form class="panel login-card" method="post">
+    {% csrf_token %}
+    <div class="login-logo"><img src="{% static 'images/logo.jpeg' %}" alt=""><div><b>Nahal Honey</b><small>Store administration</small></div></div>
+    <h1>Sign in</h1>
+    <p class="lead-sm">Enter your admin credentials to continue.</p>
+    {% if login_failed %}<div class="alert error" style="margin-bottom:16px"><svg class="i"><use href="#i-alert"/></svg>Incorrect username or password.</div>{% endif %}
+    <div class="field"><label for="u">Username</label><input class="input" id="u" name="username" autocomplete="username" required autofocus></div>
+    <div class="field"><label for="p">Password</label><div class="pw-wrap"><input class="input" id="p" name="password" type="password" autocomplete="current-password" required><button type="button" class="pw-eye" data-toggle-pw aria-label="Show password" title="Show password"><svg class="i i-show"><use href="#i-eye"/></svg><svg class="i i-hide"><use href="#i-eye-off"/></svg></button></div></div>
+    <button class="btn primary block"><svg class="i"><use href="#i-lock"/></svg>Sign in</button>
+  </form>
+  <a class="login-back" href="/">← Back to store</a>
+</div>
+
+{% else %}
+<!-- ======================= DASHBOARD ======================= -->
+<div class="layout">
+  <aside class="side" id="side">
+    <div class="side-brand"><img src="{% static 'images/logo.jpeg' %}" alt=""><div><b>Nahal Honey</b><small>Admin console</small></div></div>
+    <a class="nav{% if tab == 'overview' %} on{% endif %}" href="?tab=overview"><svg class="i"><use href="#i-home"/></svg>Overview</a>
+    <div class="side-label">Store</div>
+    <a class="nav{% if tab == 'orders' %} on{% endif %}" href="?tab=orders"><svg class="i"><use href="#i-receipt"/></svg>Orders{% if pending %}<span class="count">{{ pending }}</span>{% endif %}</a>
+    <a class="nav{% if tab == 'products' %} on{% endif %}" href="?tab=products"><svg class="i"><use href="#i-box"/></svg>Products</a>
+    <a class="nav{% if tab == 'reviews' %} on{% endif %}" href="?tab=reviews"><svg class="i"><use href="#i-star"/></svg>Reviews{% if pending_reviews %}<span class="count">{{ pending_reviews }}</span>{% endif %}</a>
+    <a class="nav{% if tab == 'delivery' %} on{% endif %}" href="?tab=delivery"><svg class="i"><use href="#i-truck"/></svg>Delivery charges</a>
+    <div class="side-label">Website</div>
+    <a class="nav{% if tab == 'slides' %} on{% endif %}" href="?tab=slides"><svg class="i"><use href="#i-image"/></svg>Hero slides</a>
+    <a class="nav{% if tab == 'settings' %} on{% endif %}" href="?tab=settings"><svg class="i"><use href="#i-settings"/></svg>Settings</a>
+    <div class="side-user">
+      <div class="avatar">{{ user.username|first }}</div>
+      <div><b>{{ user.get_full_name|default:user.username }}</b><small>Administrator</small></div>
+      <form method="post">{% csrf_token %}<button class="icon-btn" name="action" value="logout" title="Sign out" aria-label="Sign out"><svg class="i"><use href="#i-logout"/></svg></button></form>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="menu-toggle" type="button" onclick="document.getElementById('side').classList.toggle('open')" aria-label="Menu"><svg class="i"><use href="#i-menu"/></svg></button>
+        <div>
+          <div class="crumb">Nahal Honey / {% if tab == 'slides' or tab == 'settings' %}Website{% elif tab == 'overview' %}Dashboard{% else %}Store{% endif %}</div>
+          <h1>{% if tab == 'overview' %}Overview{% elif tab == 'products' %}Products{% elif tab == 'orders' %}Orders{% elif tab == 'reviews' %}Reviews{% elif tab == 'delivery' %}Delivery charges{% elif tab == 'slides' %}Hero slides{% else %}Settings{% endif %}</h1>
+        </div>
+      </div>
+      <div class="tools">
+        {% if tab == 'products' and not edit %}<a class="btn primary" href="?tab=products&edit=new"><svg class="i"><use href="#i-plus"/></svg>Add product</a>{% endif %}
+        {% if tab == 'slides' and not edit %}<a class="btn primary" href="?tab=slides&edit=new"><svg class="i"><use href="#i-plus"/></svg>Add slide</a>{% endif %}
+      </div>
+    </header>
+
+    <div class="content">
+    {% for m in messages %}<div class="alert {% if m.tags == 'error' %}error{% else %}success{% endif %}"><svg class="i"><use href="{% if m.tags == 'error' %}#i-alert{% else %}#i-check{% endif %}"/></svg>{{ m }}</div>{% endfor %}
+
+{% if tab == 'overview' %}
+      <div class="kpis">
+        <div class="panel kpi"><div class="kpi-icon"><svg class="i"><use href="#i-wallet"/></svg></div><div><span>Total revenue</span><b>Rs. {{ total|intcomma }}</b><small>All orders</small></div></div>
+        <div class="panel kpi"><div class="kpi-icon"><svg class="i"><use href="#i-check"/></svg></div><div><span>Delivered revenue</span><b>Rs. {{ delivered|intcomma }}</b><small>Completed orders</small></div></div>
+        <div class="panel kpi"><div class="kpi-icon"><svg class="i"><use href="#i-receipt"/></svg></div><div><span>Orders</span><b>{{ order_count }}</b><small>{{ product_count }} products listed</small></div></div>
+        <div class="panel kpi"><div class="kpi-icon"><svg class="i"><use href="#i-clock"/></svg></div><div><span>Pending</span><b>{{ pending }}</b><small>Awaiting processing</small></div></div>
+      </div>
+      <div class="two">
+        <section class="panel">
+          <div class="panel-head"><div><h2>Revenue</h2><p>Order value per month, last 12 months</p></div></div>
+          <div class="panel-body">
+            {% if total %}
+            <div class="chart">
+              <div class="grid">{% for t in ticks %}<div><span>{{ t|intcomma }}</span></div>{% endfor %}</div>
+              {% for m in revenue %}<div class="cbar"><i data-pct="{{ m.pct }}" data-v="{{ m.label }} · Rs. {{ m.value|intcomma }}"></i><small>{{ m.label }}</small></div>{% endfor %}
+            </div>
+            {% else %}<div class="empty"><svg class="i"><use href="#i-wallet"/></svg><b>No revenue yet</b>The chart fills in as orders come in.</div>{% endif %}
+          </div>
+        </section>
+        <section class="panel">
+          <div class="panel-head"><div><h2>Order status</h2><p>Current pipeline</p></div></div>
+          {% for label, count, key in status_counts %}<div class="list-row"><span class="badge {{ key }}">{{ label }}</span><a href="?tab=orders&status={{ key }}"><b>{{ count }}</b></a></div>{% endfor %}
+        </section>
+      </div>
+      <section class="panel">
+        <div class="panel-head"><div><h2>Recent orders</h2><p>Latest 5 orders</p></div><a class="btn outline sm" href="?tab=orders">View all</a></div>
+        {% if recent %}<div class="table-wrap"><table>
+          <thead><tr><th>Order</th><th>Customer</th><th>City</th><th>Status</th><th class="right">Total</th></tr></thead>
+          <tbody>{% for o in recent %}<tr><td><b>#{{ o.order_number }}</b><div class="muted">{{ o.created_at|date:"d M Y, h:i A" }}</div></td><td>{{ o.full_name }}<div class="muted">{{ o.phone }}</div></td><td>{{ o.city }}</td><td><span class="badge {{ o.status }}">{{ o.get_status_display }}</span></td><td class="right"><b>Rs. {{ o.total|intcomma }}</b></td></tr>{% endfor %}</tbody>
+        </table></div>
+        {% else %}<div class="empty"><svg class="i"><use href="#i-receipt"/></svg><b>No orders yet</b>New orders from the website appear here.</div>{% endif %}
+      </section>
+
+{% elif tab == 'products' %}
+  {% if edit %}
+      <form class="editor" method="post" enctype="multipart/form-data" novalidate>
+        {% csrf_token %}<input type="hidden" name="action" value="save_product"><input type="hidden" name="pk" value="{{ product.pk|default:'' }}"><input type="hidden" name="next" value="?tab=products">
+        <div class="editor-head">
+          <a class="back-link" href="?tab=products"><svg class="i"><use href="#i-back"/></svg>All products</a>
+          <h2>{% if product %}{{ product.name }}{% else %}New product{% endif %}</h2>
+        </div>
+        {% if form.errors or formset.errors or formset.non_form_errors %}<div class="alert error"><svg class="i"><use href="#i-alert"/></svg>Please correct the highlighted fields below.</div>{% endif %}
+        {{ form.non_field_errors }}
+        <div class="editor-grid">
+          <div class="editor-main">
+            <section class="panel">
+              <div class="panel-head"><div><h2>Product details</h2><p>Name and description shown on the website</p></div></div>
+              <div class="panel-body form-grid">
+                <div class="field"><label for="{{ form.name.id_for_label }}">Product name</label>{{ form.name }}{% if form.name.help_text %}<small>{{ form.name.help_text }}</small>{% endif %}{{ form.name.errors }}</div>
+                <div class="field"><label for="{{ form.urdu_name.id_for_label }}">Urdu name <span class="opt">Optional</span></label>{{ form.urdu_name }}{% if form.urdu_name.help_text %}<small>{{ form.urdu_name.help_text }}</small>{% endif %}{{ form.urdu_name.errors }}</div>
+                <div class="field full"><label for="{{ form.description.id_for_label }}">Description</label>{{ form.description }}{% if form.description.help_text %}<small>{{ form.description.help_text }}</small>{% endif %}{{ form.description.errors }}</div>
+              </div>
+            </section>
+            <section class="panel">
+              <div class="panel-head"><div><h2>Sizes &amp; pricing</h2><p>Add one row for each jar size. “Compare-at” shows a crossed-out price for sales.</p></div></div>
+              <div class="panel-body">
+                {{ formset.management_form }}{{ formset.non_form_errors }}
+                <div class="variants">
+                  <div class="variant head"><span>Weight</span><span>Price</span><span>Compare-at price</span><span>In stock</span><span>Order</span><span></span></div>
+                  <div id="variants">{% for vf in formset %}
+                    <div class="variant">{{ vf.id }}{{ vf.weight }}<div class="affix"><span>Rs.</span>{{ vf.price }}</div><div class="affix"><span>Rs.</span>{{ vf.old_price }}</div>
+                      <label class="switch" title="Turn off when this size is out of stock"><input type="checkbox" data-instock {% if not vf.out_of_stock.value %}checked{% endif %}><span class="track"></span><span class="sw-text"></span>{{ vf.out_of_stock.as_hidden }}</label>
+                      {{ vf.display_order }}
+                      {% if vf.instance.pk %}<label class="del-toggle" title="Remove this size when saving">{{ vf.DELETE }}<svg class="i"><use href="#i-trash"/></svg></label>{% else %}<span></span>{% endif %}
+                      {% if vf.errors %}<div class="verr">{% for e in vf.errors.values %}{{ e|join:" " }} {% endfor %}</div>{% endif %}
+                    </div>{% endfor %}</div>
+                </div>
+                <template id="variantTpl"><div class="variant">{{ formset.empty_form.id }}{{ formset.empty_form.weight }}<div class="affix"><span>Rs.</span>{{ formset.empty_form.price }}</div><div class="affix"><span>Rs.</span>{{ formset.empty_form.old_price }}</div><label class="switch"><input type="checkbox" data-instock checked><span class="track"></span><span class="sw-text"></span>{{ formset.empty_form.out_of_stock.as_hidden }}</label>{{ formset.empty_form.display_order }}<button type="button" class="del-toggle" onclick="this.parentNode.remove()" aria-label="Remove"><svg class="i"><use href="#i-x"/></svg></button></div></template>
+                <button type="button" class="btn outline sm" id="addVariant" style="margin-top:12px"><svg class="i"><use href="#i-plus"/></svg>Add another size</button>
+              </div>
+            </section>
+            <section class="panel">
+              <div class="panel-head"><div><h2>Product facts <span class="opt">Optional</span></h2><p>Shown in Quick View only when filled in. Add only details you can confirm.</p></div></div>
+              <div class="panel-body form-grid">
+                <div class="field"><label for="{{ form.ingredients.id_for_label }}">Ingredients</label>{{ form.ingredients }}{% if form.ingredients.help_text %}<small>{{ form.ingredients.help_text }}</small>{% endif %}{{ form.ingredients.errors }}</div>
+                <div class="field"><label for="{{ form.floral_source.id_for_label }}">Floral source</label>{{ form.floral_source }}{% if form.floral_source.help_text %}<small>{{ form.floral_source.help_text }}</small>{% endif %}{{ form.floral_source.errors }}</div>
+                <div class="field"><label for="{{ form.origin.id_for_label }}">Origin</label>{{ form.origin }}{% if form.origin.help_text %}<small>{{ form.origin.help_text }}</small>{% endif %}{{ form.origin.errors }}</div>
+                <div class="field"><label for="{{ form.storage.id_for_label }}">Storage instructions</label>{{ form.storage }}{% if form.storage.help_text %}<small>{{ form.storage.help_text }}</small>{% endif %}{{ form.storage.errors }}</div>
+              </div>
+            </section>
+          </div>
+          <aside class="editor-side">
+            <section class="panel">
+              <div class="panel-head"><div><h2>Status</h2></div></div>
+              <div class="panel-body">
+                <label class="switch-row"><span><b>Visible on website</b><small>Hidden products stay in the dashboard only</small></span><span class="switch">{{ form.is_active }}<span class="track"></span></span></label>
+              </div>
+            </section>
+            <section class="panel">
+              <div class="panel-head"><div><h2>Product image</h2></div></div>
+              <div class="panel-body">
+                <div class="upload" data-upload>
+              <div class="upload-preview sq">{% if product.image %}<img src="{{ product.image.url }}" alt="">{% else %}<svg class="i"><use href="#i-image"/></svg>{% endif %}</div>
+              <div class="upload-drop">
+                <input type="file" name="image" id="id_image" accept="image/*" data-rec-w="1000" data-rec-h="1250" data-min-w="640" data-min-h="800">
+                <svg class="i"><use href="#i-upload"/></svg>
+                <b>{% if product.image %}Replace image{% else %}Upload image{% endif %}</b>
+                <small>Click or drag a file here</small>
+                <span class="upload-name" data-upload-name></span>
+              </div>
+              <div class="img-check" hidden></div>
+              <div class="size-guide"><span class="ratio-box r45">4:5</span><div><b>Best size: 1000 × 1250 px</b><small>Portrait, JPG or WebP under 300 KB. Keep the whole jar in the middle with a little space around it.</small></div></div>
+            </div>
+                {{ form.image.errors }}
+                <div class="field mt"><label for="{{ form.image_alt.id_for_label }}">Alt text</label>{{ form.image_alt }}{% if form.image_alt.help_text %}<small>{{ form.image_alt.help_text }}</small>{% endif %}{{ form.image_alt.errors }}</div>
+              </div>
+            </section>
+            <section class="panel">
+              <div class="panel-head"><div><h2>Organisation</h2></div></div>
+              <div class="panel-body stack">
+                <div class="field"><label for="{{ form.category.id_for_label }}">Category</label>{{ form.category }}{% if form.category.help_text %}<small>{{ form.category.help_text }}</small>{% endif %}{{ form.category.errors }}</div>
+                <div class="field"><label for="{{ form.display_order.id_for_label }}">Display order</label>{{ form.display_order }}{% if form.display_order.help_text %}<small>{{ form.display_order.help_text }}</small>{% endif %}{{ form.display_order.errors }}</div>
+              </div>
+            </section>
+          </aside>
+        </div>
+        <div class="savebar"><span class="muted">{% if product %}Editing “{{ product.name }}”{% else %}New product{% endif %}</span><div class="tools"><a class="btn outline" href="?tab=products">Cancel</a><button class="btn primary"><svg class="i"><use href="#i-check"/></svg>Save product</button></div></div>
+      </form>
+  {% else %}
+      <section class="panel">
+        <div class="panel-head">
+          <div><h2>All products</h2><p>{{ products|length }} item{{ products|length|pluralize }}</p></div>
+          <form method="get" class="a-search"><input type="hidden" name="tab" value="products"><svg class="i"><use href="#i-search"/></svg><input class="input" name="q" value="{{ q }}" placeholder="Search products"></form>
+        </div>
+        {% if products %}<div class="table-wrap"><table>
+          <thead><tr><th>Product</th><th>Category</th><th>Weights &amp; prices</th><th>Picture</th><th>Order</th><th>Status</th><th class="right">Actions</th></tr></thead>
+          <tbody>{% for p in products %}<tr>
+            <td><div class="cell"><img class="thumb" src="{{ p.image.url }}" alt=""><div><b>{{ p.name }}</b>{% if p.urdu_name %}<small dir="rtl">{{ p.urdu_name }}</small>{% endif %}</div></div></td>
+            <td>{{ p.category.name }}</td>
+            <td>{% for v in p.variants.all %}<span class="chip{% if v.out_of_stock %} off{% endif %}">{{ v.weight }} · Rs. {{ v.price|intcomma }}</span>{% endfor %}</td>
+            <td><span class="fit {% if p.fit.ok %}ok{% else %}bad{% endif %}" title="Recommended 1000 × 1250 px">{{ p.fit.size }}</span><small class="fit-note">{{ p.fit.note }}</small></td>
+            <td>{{ p.display_order }}</td>
+            <td>{% if p.is_active %}<span class="badge on">Active</span>{% else %}<span class="badge off">Hidden</span>{% endif %}</td>
+            <td class="right"><div class="row-actions">
+              <a class="btn outline sm" href="?tab=products&edit={{ p.pk }}"><svg class="i"><use href="#i-edit"/></svg>Edit</a>
+              <form method="post" data-confirm="Delete “{{ p.name }}”? This cannot be undone.">{% csrf_token %}<input type="hidden" name="pk" value="{{ p.pk }}"><input type="hidden" name="next" value="?tab=products"><button class="btn danger sm icon" name="action" value="delete_product" title="Delete" aria-label="Delete"><svg class="i"><use href="#i-trash"/></svg></button></form>
+            </div></td>
+          </tr>{% endfor %}</tbody></table></div>
+        {% else %}<div class="empty"><svg class="i"><use href="#i-box"/></svg><b>{% if q %}No matching products{% else %}No products yet{% endif %}</b>{% if q %}Try a different search.{% else %}Add your first product to start selling.{% endif %}</div>{% endif %}
+      </section>
+
+      <section class="panel">
+        <div class="panel-head"><div><h2>Categories</h2><p>Products are grouped by category on the website</p></div></div>
+        <div class="panel-body">
+          <div class="tag-list">{% for c in categories %}<form class="tag" method="post" data-confirm="Delete category “{{ c.name }}”?">{% csrf_token %}{{ c.name }}<input type="hidden" name="pk" value="{{ c.pk }}"><input type="hidden" name="next" value="?tab=products"><button name="action" value="delete_category" title="Delete" aria-label="Delete"><svg class="i"><use href="#i-x"/></svg></button></form>{% empty %}<span class="muted">No categories yet.</span>{% endfor %}</div>
+          <form method="post" class="inline-form">{% csrf_token %}<input type="hidden" name="next" value="?tab=products">
+            <div class="field grow"><label for="{{ category_form.name.id_for_label }}">New category</label>{{ category_form.name }}</div>
+            <div class="field narrow"><label for="{{ category_form.display_order.id_for_label }}">Order</label>{{ category_form.display_order }}</div>
+            <button class="btn outline" name="action" value="save_category"><svg class="i"><use href="#i-plus"/></svg>Add category</button></form>
+          {{ category_form.errors }}
+        </div>
+      </section>
+  {% endif %}
+
+{% elif tab == 'orders' %}
+      <section class="panel">
+        <div class="panel-head">
+          <div><h2>All orders</h2><p>{{ page.paginator.count }} order{{ page.paginator.count|pluralize }} · click an order to see details</p></div>
+          <form method="get" class="tools"><input type="hidden" name="tab" value="orders">
+            <div class="a-search"><svg class="i"><use href="#i-search"/></svg><input class="input" name="q" value="{{ q }}" placeholder="Order #, phone or name"></div>
+            <select class="input" name="status" onchange="this.form.submit()"><option value="">All statuses</option>{% for k, l in statuses %}<option value="{{ k }}" {% if status == k %}selected{% endif %}>{{ l }}</option>{% endfor %}</select>
+          </form>
+        </div>
+        {% for o in page %}
+        <details class="order-row">
+          <summary>
+            <span><b>#{{ o.order_number }}</b><small>{{ o.created_at|date:"d M Y, h:i A" }}</small></span>
+            <span>{{ o.full_name }}<small>{{ o.phone }}</small></span>
+            <span>{{ o.city }}</span>
+            <span><span class="badge {{ o.status }}">{{ o.get_status_display }}</span></span>
+            <b style="text-align:right">Rs. {{ o.total|intcomma }}</b>
+            <svg class="i chev"><use href="#i-chev"/></svg>
+          </summary>
+          <div class="order-detail">
+            <div>
+              <h4>Items</h4>
+              {% for i in o.items.all %}<div class="oline"><span>{{ i.quantity }} × {{ i.product_name }} <span class="muted">({{ i.weight }})</span></span><span>Rs. {{ i.line_total|intcomma }}</span></div>{% endfor %}
+              <div class="oline"><span class="muted">Subtotal</span><span>Rs. {{ o.subtotal|intcomma }}</span></div>
+              <div class="oline"><span class="muted">Delivery</span><span>{% if o.delivery_charge %}Rs. {{ o.delivery_charge|intcomma }}{% else %}Free{% endif %}</span></div>
+              <div class="oline total"><span>Total due (COD)</span><span>Rs. {{ o.total|intcomma }}</span></div>
+            </div>
+            <div>
+              <h4>Customer</h4>
+              <dl class="kv"><dt>Name</dt><dd>{{ o.full_name }}</dd><dt>Phone</dt><dd><a href="tel:{{ o.phone }}">{{ o.phone }}</a></dd>{% if o.email %}<dt>Email</dt><dd>{{ o.email }}</dd>{% endif %}<dt>Address</dt><dd>{{ o.address }}, {{ o.city }}</dd></dl>
+              <form method="post" class="tools">{% csrf_token %}<input type="hidden" name="pk" value="{{ o.pk }}"><input type="hidden" name="next" value="{{ request.get_full_path }}"><input type="hidden" name="action" value="order_status">
+                {% for k, l in statuses %}{% if k != o.status %}<button class="btn outline sm" name="status" value="{{ k }}">Mark {{ l|lower }}</button>{% endif %}{% endfor %}
+                <button class="btn danger sm" onclick="if(!confirm('Delete order #{{ o.order_number }} permanently?'))return false;this.form.action.value='delete_order'"><svg class="i"><use href="#i-trash"/></svg>Delete</button>
+              </form>
+            </div>
+          </div>
+        </details>
+        {% empty %}<div class="empty"><svg class="i"><use href="#i-receipt"/></svg><b>{% if q or status %}No matching orders{% else %}No orders yet{% endif %}</b>{% if q or status %}Try a different search or status.{% else %}Orders placed on the website appear here.{% endif %}</div>{% endfor %}
+        {% if page.has_other_pages %}<div class="pager"><span>Page {{ page.number }} of {{ page.paginator.num_pages }}</span><div class="tools">
+          {% if page.has_previous %}<a class="btn outline sm" href="?tab=orders&q={{ q|urlencode }}&status={{ status }}&page={{ page.previous_page_number }}">Previous</a>{% endif %}
+          {% if page.has_next %}<a class="btn outline sm" href="?tab=orders&q={{ q|urlencode }}&status={{ status }}&page={{ page.next_page_number }}">Next</a>{% endif %}
+        </div></div>{% endif %}
+      </section>
+
+{% elif tab == 'reviews' %}
+      <section class="panel">
+        <div class="panel-head">
+          <div><h2>Customer reviews</h2><p>New reviews stay hidden until you publish them</p></div>
+          <div class="tools">
+            <a class="btn sm {% if show == 'pending' %}primary{% else %}outline{% endif %}" href="?tab=reviews&show=pending">Pending ({{ pending_reviews }})</a>
+            <a class="btn sm {% if show == 'published' %}primary{% else %}outline{% endif %}" href="?tab=reviews&show=published">Published ({{ published_count }})</a>
+            <a class="btn sm {% if show == 'all' %}primary{% else %}outline{% endif %}" href="?tab=reviews&show=all">All ({{ all_count }})</a>
+          </div>
+        </div>
+        {% if page.object_list %}<div class="table-wrap"><table>
+          <thead><tr><th>Customer</th><th>Rating</th><th style="width:45%">Review</th><th>Status</th><th class="right">Actions</th></tr></thead>
+          <tbody>{% for r in page %}<tr>
+            <td><b>{{ r.name }}</b><div class="muted">{% if r.city %}{{ r.city }} · {% endif %}{{ r.created_at|date:"d M Y" }}</div></td>
+            <td><span class="stars-txt">{% for i in "12345" %}<span class="{% if forloop.counter <= r.rating %}on{% endif %}">★</span>{% endfor %}</span></td>
+            <td class="review-text">{{ r.text|linebreaksbr }}</td>
+            <td>{% if r.is_published %}<span class="badge on">Published</span>{% else %}<span class="badge pending">Pending</span>{% endif %}</td>
+            <td class="right"><form method="post" class="row-actions">{% csrf_token %}<input type="hidden" name="pk" value="{{ r.pk }}"><input type="hidden" name="next" value="{{ request.get_full_path }}">
+              {% if r.is_published %}<button class="btn outline sm" name="action" value="unpublish_review">Unpublish</button>
+              {% else %}<button class="btn accent sm" name="action" value="publish_review"><svg class="i"><use href="#i-check"/></svg>Publish</button>{% endif %}
+              <button class="btn danger sm icon" name="action" value="delete_review" title="Delete" aria-label="Delete" onclick="return confirm('Delete this review permanently?')"><svg class="i"><use href="#i-trash"/></svg></button>
+            </form></td>
+          </tr>{% endfor %}</tbody></table></div>
+        {% else %}<div class="empty"><svg class="i"><use href="#i-star"/></svg><b>{% if show == 'pending' %}No reviews waiting{% elif show == 'published' %}Nothing published yet{% else %}No reviews yet{% endif %}</b>Reviews customers write on the website appear here for approval.</div>{% endif %}
+        {% if page.has_other_pages %}<div class="pager"><span>Page {{ page.number }} of {{ page.paginator.num_pages }}</span><div class="tools">
+          {% if page.has_previous %}<a class="btn outline sm" href="?tab=reviews&show={{ show }}&page={{ page.previous_page_number }}">Previous</a>{% endif %}
+          {% if page.has_next %}<a class="btn outline sm" href="?tab=reviews&show={{ show }}&page={{ page.next_page_number }}">Next</a>{% endif %}
+        </div></div>{% endif %}
+      </section>
+
+{% elif tab == 'delivery' %}
+      <section class="panel">
+        <div class="panel-head"><div><h2>Delivery rates</h2><p>Charge by product category and weight</p></div></div>
+        <div class="panel-body">
+          <div class="note">Each order pays the <b>highest</b> matching rate, or the default <b>Rs. {{ site.default_delivery_charge|intcomma }}</b>. Orders above <b>Rs. {{ site.free_delivery_over|intcomma }}</b> ship free. Change these in <a href="?tab=settings"><u>Settings</u></a>.</div>
+          <form method="post" class="inline-form">{% csrf_token %}<input type="hidden" name="next" value="?tab=delivery">
+            <div class="field grow"><label for="{{ rate_form.category.id_for_label }}">Category</label>{{ rate_form.category }}</div>
+            <div class="field"><label for="{{ rate_form.weight.id_for_label }}">Jar weight</label>{{ rate_form.weight }}</div>
+            <div class="field"><label for="{{ rate_form.charge.id_for_label }}">Delivery charge</label><div class="affix"><span>Rs.</span>{{ rate_form.charge }}</div></div>
+            <button class="btn primary" name="action" value="save_rate"><svg class="i"><use href="#i-plus"/></svg>Save rate</button></form>
+          {{ rate_form.errors }}
+        </div>
+        {% if rates %}<div class="table-wrap"><table>
+          <thead><tr><th>Category</th><th>Weight</th><th>Charge</th><th class="right">Actions</th></tr></thead>
+          <tbody>{% for r in rates %}<tr><td>{{ r.category.name }}</td><td>{{ r.weight }}</td><td>Rs. {{ r.charge|intcomma }}</td>
+            <td class="right"><form method="post" class="row-actions">{% csrf_token %}<input type="hidden" name="pk" value="{{ r.pk }}"><input type="hidden" name="next" value="?tab=delivery"><button class="btn danger sm icon" name="action" value="delete_rate" title="Delete" aria-label="Delete"><svg class="i"><use href="#i-trash"/></svg></button></form></td></tr>{% endfor %}</tbody>
+        </table></div>
+        {% else %}<div class="empty"><svg class="i"><use href="#i-truck"/></svg><b>No custom rates</b>The default delivery charge applies to every order.</div>{% endif %}
+      </section>
+
+{% elif tab == 'slides' %}
+  {% if edit %}
+      <form class="editor" method="post" enctype="multipart/form-data" novalidate>
+        {% csrf_token %}<input type="hidden" name="action" value="save_slide"><input type="hidden" name="pk" value="{{ slide.pk|default:'' }}"><input type="hidden" name="next" value="?tab=slides">
+        <div class="editor-head">
+          <a class="back-link" href="?tab=slides"><svg class="i"><use href="#i-back"/></svg>All slides</a>
+          <h2>{% if slide %}{{ slide.title }}{% else %}New slide{% endif %}</h2>
+        </div>
+        {% if slide_form.errors %}<div class="alert error"><svg class="i"><use href="#i-alert"/></svg>Please correct the highlighted fields below.</div>{% endif %}
+        <div class="editor-grid">
+          <div class="editor-main">
+            <section class="panel">
+              <div class="panel-head"><div><h2>Banner text</h2><p>Shown on top of the image in the home-page banner</p></div></div>
+              <div class="panel-body stack">
+                <div class="field"><label for="{{ slide_form.title.id_for_label }}">Title</label>{{ slide_form.title }}{% if slide_form.title.help_text %}<small>{{ slide_form.title.help_text }}</small>{% endif %}{{ slide_form.title.errors }}</div>
+                <div class="field"><label for="{{ slide_form.description.id_for_label }}">Description <span class="opt">Optional</span></label>{{ slide_form.description }}{% if slide_form.description.help_text %}<small>{{ slide_form.description.help_text }}</small>{% endif %}{{ slide_form.description.errors }}</div>
+              </div>
+            </section>
+            <section class="panel">
+              <div class="panel-head"><div><h2>Banner image</h2></div></div>
+              <div class="panel-body">
+                <div class="upload" data-upload>
+              <div class="upload-preview wide">{% if slide.image %}<img src="{{ slide.image.url }}" alt="">{% else %}<svg class="i"><use href="#i-image"/></svg>{% endif %}</div>
+              <div class="upload-drop">
+                <input type="file" name="image" id="id_image" accept="image/*" data-rec-w="1920" data-rec-h="1080" data-min-w="1280" data-min-h="720">
+                <svg class="i"><use href="#i-upload"/></svg>
+                <b>{% if slide.image %}Replace image{% else %}Upload image{% endif %}</b>
+                <small>Click or drag a file here</small>
+                <span class="upload-name" data-upload-name></span>
+              </div>
+              <div class="img-check" hidden></div>
+              <div class="size-guide"><span class="ratio-box r169">16:9</span><div><b>Best size: 1920 × 1080 px</b><small>Landscape, JPG or WebP under 500 KB. The title sits on the left, so keep the jars in the centre or right.</small></div></div>
+            </div>
+                {{ slide_form.image.errors }}
+              </div>
+            </section>
+          </div>
+          <aside class="editor-side">
+            <section class="panel">
+              <div class="panel-head"><div><h2>Status</h2></div></div>
+              <div class="panel-body stack">
+                <label class="switch-row"><span><b>Visible on website</b><small>Hidden slides don’t rotate in the banner</small></span><span class="switch">{{ slide_form.is_active }}<span class="track"></span></span></label>
+                <div class="field"><label for="{{ slide_form.display_order.id_for_label }}">Display order</label>{{ slide_form.display_order }}{% if slide_form.display_order.help_text %}<small>{{ slide_form.display_order.help_text }}</small>{% endif %}{{ slide_form.display_order.errors }}</div>
+              </div>
+            </section>
+          </aside>
+        </div>
+        <div class="savebar"><span class="muted">{% if slide %}Editing “{{ slide.title }}”{% else %}New slide{% endif %}</span><div class="tools"><a class="btn outline" href="?tab=slides">Cancel</a><button class="btn primary"><svg class="i"><use href="#i-check"/></svg>Save slide</button></div></div>
+      </form>
+  {% else %}
+      <section class="panel">
+        <div class="panel-head"><div><h2>Slides</h2><p>Rotate every 3 seconds on the home page, in display order · best image size <b>1920 × 1080 px</b> (landscape 16:9)</p></div></div>
+        {% if slides %}<div class="table-wrap"><table>
+          <thead><tr><th>Slide</th><th>Image size</th><th>Order</th><th>Status</th><th class="right">Actions</th></tr></thead>
+          <tbody>{% for s in slides %}<tr>
+            <td><div class="cell"><img class="thumb wide" src="{{ s.image.url }}" alt=""><div><b>{{ s.title }}</b><small>{{ s.description|truncatechars:90 }}</small></div></div></td>
+            <td><span class="fit {% if s.fit.ok %}ok{% else %}bad{% endif %}" title="Recommended 1920 × 1080 px">{{ s.fit.size }}</span><small class="fit-note">{{ s.fit.note }}</small></td>
+            <td>{{ s.display_order }}</td>
+            <td>{% if s.is_active %}<span class="badge on">Active</span>{% else %}<span class="badge off">Hidden</span>{% endif %}</td>
+            <td class="right"><div class="row-actions"><a class="btn outline sm" href="?tab=slides&edit={{ s.pk }}"><svg class="i"><use href="#i-edit"/></svg>Edit</a>
+              <form method="post" data-confirm="Delete this slide?">{% csrf_token %}<input type="hidden" name="pk" value="{{ s.pk }}"><input type="hidden" name="next" value="?tab=slides"><button class="btn danger sm icon" name="action" value="delete_slide" title="Delete" aria-label="Delete"><svg class="i"><use href="#i-trash"/></svg></button></form></div></td>
+          </tr>{% endfor %}</tbody></table></div>
+        {% else %}<div class="empty"><svg class="i"><use href="#i-image"/></svg><b>No slides yet</b>Add a slide to show a banner on the home page.</div>{% endif %}
+      </section>
+  {% endif %}
+
+{% elif tab == 'settings' %}
+      <form class="settings" method="post" novalidate>
+        {% csrf_token %}<input type="hidden" name="next" value="?tab=settings">
+        <div class="set-row">
+          <div class="set-info"><h3>Delivery</h3><p>Applied in the cart and at checkout. Per-category rates are set under Delivery charges.</p></div>
+          <section class="panel"><div class="panel-body form-grid">
+            <div class="field"><label for="{{ settings_form.default_delivery_charge.id_for_label }}">Default delivery charge</label><div class="affix"><span>Rs.</span>{{ settings_form.default_delivery_charge }}</div>{% if settings_form.default_delivery_charge.help_text %}<small>{{ settings_form.default_delivery_charge.help_text }}</small>{% endif %}{{ settings_form.default_delivery_charge.errors }}</div><div class="field"><label for="{{ settings_form.free_delivery_over.id_for_label }}">Free delivery above</label><div class="affix"><span>Rs.</span>{{ settings_form.free_delivery_over }}</div>{% if settings_form.free_delivery_over.help_text %}<small>{{ settings_form.free_delivery_over.help_text }}</small>{% endif %}{{ settings_form.free_delivery_over.errors }}</div>
+          </div></section>
+        </div>
+        <div class="set-row">
+          <div class="set-info"><h3>Home page highlights</h3><p>Optional figures for the “Trusted by” band. Leave empty unless they are accurate.</p></div>
+          <section class="panel"><div class="panel-body form-grid">
+            <div class="field"><label for="{{ settings_form.happy_customers.id_for_label }}">Happy customers</label>{{ settings_form.happy_customers }}{% if settings_form.happy_customers.help_text %}<small>{{ settings_form.happy_customers.help_text }}</small>{% endif %}{{ settings_form.happy_customers.errors }}</div><div class="field"><label for="{{ settings_form.rating.id_for_label }}">Average rating</label>{{ settings_form.rating }}{% if settings_form.rating.help_text %}<small>{{ settings_form.rating.help_text }}</small>{% endif %}{{ settings_form.rating.errors }}</div>
+          </div></section>
+        </div>
+        <div class="savebar"><span class="muted">Saves store name, delivery and home page highlights</span><button class="btn primary" name="action" value="save_settings"><svg class="i"><use href="#i-check"/></svg>Save changes</button></div>
+      </form>
+      <form class="settings" method="post" novalidate>
+        {% csrf_token %}<input type="hidden" name="next" value="?tab=settings">
+        <div class="set-row">
+          <div class="set-info"><h3>Password</h3><p>Use at least 8 characters, mixing letters and numbers. You stay signed in after changing it.</p></div>
+          <section class="panel"><div class="panel-body stack"><div class="field"><label for="{{ password_form.old_password.id_for_label }}">Current password</label><div class="pw-wrap"><input class="input" type="password" name="old_password" id="{{ password_form.old_password.id_for_label }}" autocomplete="current-password"><button type="button" class="pw-eye" data-toggle-pw aria-label="Show password" title="Show password"><svg class="i i-show"><use href="#i-eye"/></svg><svg class="i i-hide"><use href="#i-eye-off"/></svg></button></div>{{ password_form.old_password.errors }}</div><div class="field"><label for="{{ password_form.new_password1.id_for_label }}">New password</label><div class="pw-wrap"><input class="input" type="password" name="new_password1" id="{{ password_form.new_password1.id_for_label }}" autocomplete="new-password"><button type="button" class="pw-eye" data-toggle-pw aria-label="Show password" title="Show password"><svg class="i i-show"><use href="#i-eye"/></svg><svg class="i i-hide"><use href="#i-eye-off"/></svg></button></div>{{ password_form.new_password1.errors }}</div><div class="field"><label for="{{ password_form.new_password2.id_for_label }}">Confirm new password</label><div class="pw-wrap"><input class="input" type="password" name="new_password2" id="{{ password_form.new_password2.id_for_label }}" autocomplete="new-password"><button type="button" class="pw-eye" data-toggle-pw aria-label="Show password" title="Show password"><svg class="i i-show"><use href="#i-eye"/></svg><svg class="i i-hide"><use href="#i-eye-off"/></svg></button></div>{{ password_form.new_password2.errors }}</div></div>
+            <div class="panel-foot"><button class="btn primary" name="action" value="change_password">Update password</button></div></section>
+        </div>
+      </form>
+{% endif %}
+    </div>
+  </div>
+</div>
+<script>
+// image upload: preview, file name and a size check before saving
+document.querySelectorAll('[data-upload]').forEach(box => {
+  const input = box.querySelector('input[type=file]'), check = box.querySelector('.img-check');
+  const drop = box.querySelector('.upload-drop'), name = box.querySelector('[data-upload-name]');
+  ['dragenter', 'dragover'].forEach(ev => drop.addEventListener(ev, () => drop.classList.add('over')));
+  ['dragleave', 'drop'].forEach(ev => drop.addEventListener(ev, () => drop.classList.remove('over')));
+  input.addEventListener('change', () => {
+    const file = input.files[0];
+    if (!file) { check.hidden = true; name.textContent = ''; return; }
+    name.textContent = file.name;
+    const url = URL.createObjectURL(file), img = new Image();
+    img.onload = () => {
+      const w = img.naturalWidth, h = img.naturalHeight, d = input.dataset;
+      const want = d.recW / d.recH, diff = Math.abs(w / h - want) / want, kb = Math.round(file.size / 1024);
+      let cls = 'ok', msg = `Good fit — ${w} × ${h} px, ${kb} KB.`;
+      if (w < +d.minW || h < +d.minH) { cls = 'bad'; msg = `Too small: ${w} × ${h} px. Use at least ${d.minW} × ${d.minH} px (best ${d.recW} × ${d.recH}) or it may look blurry.`; }
+      else if (diff > 0.15) { cls = 'bad'; msg = `Wrong shape: ${w} × ${h} px. Best is ${d.recW} × ${d.recH} px — parts of this picture will be cropped.`; }
+      else if (kb > 800) { cls = 'warn'; msg = `Right size (${w} × ${h} px) but a large file (${kb} KB) — compress it so the page loads faster.`; }
+      check.className = 'img-check ' + cls; check.textContent = msg; check.hidden = false;
+      box.querySelector('.upload-preview').innerHTML = `<img src="${url}" alt="">`;
+    };
+    img.src = url;
+  });
+});
+// "In stock" switch drives the hidden out_of_stock field (inverse)
+document.addEventListener('change', e => {
+  if (!e.target.matches('[data-instock]')) return;
+  const hidden = e.target.parentElement.querySelector('input[type=hidden][name$="out_of_stock"]');
+  if (hidden) hidden.value = e.target.checked ? 'False' : 'True';
+});
+document.querySelectorAll('.cbar i[data-pct]').forEach(i => { i.style.height = i.dataset.pct + '%'; });
+document.querySelectorAll('form[data-confirm]').forEach(f => f.addEventListener('submit', e => { if (!confirm(f.dataset.confirm)) e.preventDefault(); }));
+const add = document.getElementById('addVariant');
+if (add) add.addEventListener('click', () => {
+  const total = document.getElementById('id_v-TOTAL_FORMS'), n = Number(total.value);
+  document.getElementById('variants').insertAdjacentHTML('beforeend', document.getElementById('variantTpl').innerHTML.replace(/__prefix__/g, n));
+  total.value = n + 1;
+});
+</script>
+{% endif %}
+<script>
+document.querySelectorAll('[data-toggle-pw]').forEach(btn => btn.addEventListener('click', () => {
+  const input = btn.parentElement.querySelector('input');
+  const show = input.type === 'password';
+  input.type = show ? 'text' : 'password';
+  btn.classList.toggle('on', show);
+  btn.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+  btn.title = show ? 'Hide password' : 'Show password';
+  input.focus();
+}));
+</script>
+</body>
+</html>

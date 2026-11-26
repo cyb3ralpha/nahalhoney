@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+staticfiles/
+.env
+media/products/
+media/slides/
+ADMIN_LOGIN.txt
+media/
