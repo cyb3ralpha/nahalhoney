@@ -218,43 +218,6 @@
   </div>
 </section>
 
-<!-- ============ PRICES & FAQ (server-rendered so every search engine can read it) ============ -->
-<section id="faq" class="section-sm bordered">
-  <div class="wrap">
-      <div class="faq">
-        <h2>Frequently Asked Questions</h2>
-        <details open>
-          <summary>Which honey does Nahal Honey sell?</summary>
-          <p>We currently sell {% for p in store.products %}{{ p.name }}{% if not forloop.last %}{% if forloop.revcounter == 2 %} and {% else %}, {% endif %}{% endif %}{% endfor %}. Each variety comes in several jar sizes, shown with their prices in the shop above.</p>
-        </details>
-        <details>
-          <summary>What is the price of Sidr (Beri), Phulai and Palosa honey?</summary>
-          <p>{% for p in store.products %}{{ p.name }}: {% for v in p.variants %}Rs {{ v.price|intcomma }} for {{ v.weight }}{% if not forloop.last %}, {% endif %}{% endfor %}.{% if not forloop.last %} {% endif %}{% endfor %}</p>
-        </details>
-        <details>
-          <summary>Do you deliver all over Pakistan?</summary>
-          <p>Yes. We deliver to cities across Pakistan and you pay with Cash on Delivery when the parcel arrives. The delivery charge is shown in your cart before you place the order{% if store.free_over %}, and delivery is free on orders of Rs {{ store.free_over|intcomma }} or more{% endif %}.</p>
-        </details>
-        <details>
-          <summary>How do I order honey online?</summary>
-          <p>Choose a honey and jar size, tap <b>Add</b>, open the cart and enter your name, phone number, city and address. Confirm the order and you receive an order number. You can also order on WhatsApp at <a href="https://wa.me/923139112119">0313 9112119</a>.</p>
-        </details>
-        <details>
-          <summary>Where is Nahal Honey located?</summary>
-          <p>We are at the International Honey Market, Tarnab Farm, G.T. Road, Peshawar. Call or WhatsApp <a href="tel:03139112119">0313 9112119</a>.</p>
-        </details>
-        <details>
-          <summary>How should I store honey?</summary>
-          <p>Keep the jar tightly closed at room temperature, away from direct sunlight and moisture, and use a dry spoon. Honey can crystallise in cold weather; placing the closed jar in warm water makes it runny again.</p>
-        </details>
-        <details>
-          <summary>What if my order arrives damaged?</summary>
-          <p>Please check your parcel on delivery. If an item is incorrect, damaged or leaking, contact us with your order number and a photo and we will review it. See our <a href="#return-policy">return policy</a>.</p>
-        </details>
-      </div>
-  </div>
-</section>
-
 <!-- ============ REVIEWS ============ -->
 <section id="reviews" class="rv-section">
   <div class="rv-panel">
@@ -297,6 +260,44 @@
   </div>
 </section>
 </main>
+
+<!-- ============ FAQ (server-rendered so every search engine can read it) ============ -->
+<section id="faq" class="section-sm bordered">
+  <div class="wrap">
+      <div class="faq">
+        <h2>Frequently Asked Questions</h2>
+        <details open>
+          <summary>Which honey does Nahal Honey sell?</summary>
+          <p>We currently sell {% for p in store.products %}{{ p.name }}{% if not forloop.last %}{% if forloop.revcounter == 2 %} and {% else %}, {% endif %}{% endif %}{% endfor %}. Each variety comes in several jar sizes, shown with their prices in the shop above.</p>
+        </details>
+        <details>
+          <summary>What is the price of Sidr (Beri), Phulai and Palosa honey?</summary>
+          <p>{% for p in store.products %}{{ p.name }}: {% for v in p.variants %}Rs {{ v.price|intcomma }} for {{ v.weight }}{% if not forloop.last %}, {% endif %}{% endfor %}.{% if not forloop.last %} {% endif %}{% endfor %}</p>
+        </details>
+        <details>
+          <summary>Do you deliver all over Pakistan?</summary>
+          <p>Yes. We deliver to cities across Pakistan and you pay with Cash on Delivery when the parcel arrives. The delivery charge is shown in your cart before you place the order{% if store.free_over %}, and delivery is free on orders of Rs {{ store.free_over|intcomma }} or more{% endif %}.</p>
+        </details>
+        <details>
+          <summary>How do I order honey online?</summary>
+          <p>Choose a honey and jar size, tap <b>Add</b>, open the cart and enter your name, phone number, city and address. Confirm the order and you receive an order number. You can also order on WhatsApp at <a href="https://wa.me/923139112119">0313 9112119</a>.</p>
+        </details>
+        <details>
+          <summary>Where is Nahal Honey located?</summary>
+          <p>We are at the International Honey Market, Tarnab Farm, G.T. Road, Peshawar. Call or WhatsApp <a href="tel:03139112119">0313 9112119</a>.</p>
+        </details>
+        <details>
+          <summary>How should I store honey?</summary>
+          <p>Keep the jar tightly closed at room temperature, away from direct sunlight and moisture, and use a dry spoon. Honey can crystallise in cold weather; placing the closed jar in warm water makes it runny again.</p>
+        </details>
+        <details>
+          <summary>What if my order arrives damaged?</summary>
+          <p>Please check your parcel on delivery. If an item is incorrect, damaged or leaking, contact us with your order number and a photo and we will review it. See our <a href="#return-policy">return policy</a>.</p>
+        </details>
+      </div>
+  </div>
+</section>
+
 
 <!-- ============ FOOTER ============ -->
 <footer class="footer">
