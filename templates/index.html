@@ -219,38 +219,13 @@
 </section>
 
 <!-- ============ PRICES & FAQ (server-rendered so every search engine can read it) ============ -->
-<section id="prices" class="section-sm bordered">
+<section id="faq" class="section-sm bordered">
   <div class="wrap">
-    <div class="bar mb-12">
-      <div class="bar-title">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2H2v10l9.29 9.29a1 1 0 0 0 1.42 0l8.58-8.58a1 1 0 0 0 0-1.42z"/><circle cx="7" cy="7" r="1.5"/></svg>
-        <h2>Honey Prices in Pakistan</h2>
-      </div>
-      <i class="bar-note">Updated with our current prices</i>
-    </div>
-    <div class="price-grid">
-      <div class="price-card">
-        <table class="price-table">
-          <caption>Nahal Honey price list (PKR) · Cash on Delivery all over Pakistan</caption>
-          <thead><tr><th scope="col">Honey</th><th scope="col">Jar size</th><th scope="col">Price</th></tr></thead>
-          <tbody>
-            {% for p in store.products %}{% for v in p.variants %}
-            <tr{% if forloop.first %} class="pt-first"{% endif %}>
-              {% if forloop.first %}<th scope="rowgroup" rowspan="{{ p.variants|length }}"><a href="?product={{ p.id }}#products">{{ p.name }}</a>{% if p.urdu %}<span class="urdu" lang="ur" dir="rtl">{{ p.urdu }}</span>{% endif %}</th>{% endif %}
-              <td>{{ v.weight }}</td>
-              <td>{% if v.old %}<s>Rs {{ v.old|intcomma }}</s> {% endif %}<b>Rs {{ v.price|intcomma }}</b>{% if v.oos %} <em class="pt-oos">Out of stock</em>{% endif %}</td>
-            </tr>
-            {% endfor %}{% endfor %}
-          </tbody>
-        </table>
-        <p class="price-note">Delivery is {% if store.free_over %}free on orders of Rs {{ store.free_over|intcomma }} or more; otherwise {% endif %}the charge is shown in your cart before you confirm the order.</p>
-      </div>
-
       <div class="faq">
-        <h3>Frequently Asked Questions</h3>
+        <h2>Frequently Asked Questions</h2>
         <details open>
           <summary>Which honey does Nahal Honey sell?</summary>
-          <p>We currently sell {% for p in store.products %}{{ p.name }}{% if not forloop.last %}{% if forloop.revcounter == 2 %} and {% else %}, {% endif %}{% endif %}{% endfor %}. Each variety comes in several jar sizes, listed in the price table.</p>
+          <p>We currently sell {% for p in store.products %}{{ p.name }}{% if not forloop.last %}{% if forloop.revcounter == 2 %} and {% else %}, {% endif %}{% endif %}{% endfor %}. Each variety comes in several jar sizes, shown with their prices in the shop above.</p>
         </details>
         <details>
           <summary>What is the price of Sidr (Beri), Phulai and Palosa honey?</summary>
@@ -277,7 +252,6 @@
           <p>Please check your parcel on delivery. If an item is incorrect, damaged or leaking, contact us with your order number and a photo and we will review it. See our <a href="#return-policy">return policy</a>.</p>
         </details>
       </div>
-    </div>
   </div>
 </section>
 
@@ -346,7 +320,7 @@
         <li><a href="#hero">Home</a></li>
         <li><a href="#products">Shop Collections</a></li>
         <li><a href="#about">About Us</a></li>
-        <li><a href="#prices">Honey Prices &amp; FAQ</a></li>
+        <li><a href="#faq">FAQ</a></li>
         <li><a href="#reviews">Reviews</a></li>
       </ul>
     </div>

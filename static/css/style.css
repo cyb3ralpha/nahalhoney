@@ -237,21 +237,9 @@ h1, h2, h3, h4, p { margin: 0; }
 .book-nav span { white-space: nowrap; font-family: var(--hand); font-size: .74rem; color: rgba(20,20,20,.5); }
 
 /* ---------------- prices & FAQ ---------------- */
-.price-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: start; }
-.price-card { background: #fff; border: 1px solid var(--card-border); border-radius: 1.25rem; padding: 1.5rem; box-shadow: 0 1px 2px rgba(0,0,0,.04); }
-.price-table { width: 100%; border-collapse: collapse; font-size: .92rem; }
-.price-table caption { caption-side: top; text-align: left; font-size: .78rem; color: rgba(20,20,20,.6); margin-bottom: .75rem; }
-.price-table thead th { text-align: left; font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: rgba(20,20,20,.55); font-weight: 600; padding: 0 .5rem .6rem; border-bottom: 2px solid var(--ink); }
-.price-table td, .price-table tbody th { padding: .65rem .5rem; border-bottom: 1px solid var(--card-border); vertical-align: top; text-align: left; }
-.price-table tbody th { font-family: var(--serif); font-weight: 700; }
-.price-table tbody th a:hover { text-decoration: underline; }
-.price-table tr.pt-first td, .price-table tr.pt-first th { border-top: 1px solid rgba(20,20,20,.18); }
-.price-table .urdu { display: block; font-family: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", var(--sans); font-weight: 400; font-size: .85rem; color: rgba(20,20,20,.6); text-align: left; }
-.price-table td b { font-weight: 700; }
-.price-table s { color: rgba(20,20,20,.45); font-size: .8rem; margin-right: .25rem; }
 .pt-oos { font-style: normal; font-size: .7rem; color: #dc2626; font-weight: 600; }
-.price-note { margin-top: 1rem; font-size: .8rem; color: rgba(20,20,20,.65); }
-.faq h3 { font-family: var(--serif); font-size: 1.6rem; font-weight: 700; margin-bottom: 1rem; }
+.faq { max-width: 52rem; margin: 0 auto; }
+.faq h2 { font-family: var(--serif); font-size: 1.6rem; font-weight: 700; margin-bottom: 1rem; }
 .faq details { border: 1px solid var(--card-border); background: #fff; border-radius: .9rem; margin-bottom: .6rem; transition: border-color .2s; }
 .faq details[open] { border-color: rgba(20,20,20,.25); }
 .faq summary { cursor: pointer; list-style: none; padding: .9rem 2.75rem .9rem 1.1rem; font-weight: 600; font-size: .95rem; position: relative; }
@@ -449,8 +437,7 @@ h1, h2, h3, h4, p { margin: 0; }
 
 /* ---------------- responsive ---------------- */
 @media (max-width: 1023px) {
-  .about-grid, .price-grid { grid-template-columns: 1fr; }
-  .price-card { padding: 1rem; }
+  .about-grid { grid-template-columns: 1fr; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
   .about-text h3 { font-size: 2.25rem; }
 }

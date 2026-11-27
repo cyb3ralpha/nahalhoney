@@ -75,8 +75,8 @@ class StoreTests(TestCase):
         self.assertEqual(schema[0]["address"]["addressLocality"], "Peshawar")
         self.assertEqual(html.count("<h1"), 1)  # one fixed, keyword-rich H1
         # prices are in the HTML itself (not only built by JavaScript)
-        self.assertIn('<table class="price-table">', html)
-        self.assertIn("<b>Rs 3,900</b>", html)
+        self.assertNotIn("price-table", html)  # the price list was removed; prices show in the shop
+        self.assertIn("Rs 3,900 for 1kg", html)  # FAQ answer
         product_ld = next(x for x in schema if x["@type"] == "Product")
         self.assertEqual(product_ld["offers"][0]["priceCurrency"], "PKR")
         self.assertEqual([list(f) for f in r.context["store"]["products"][0]["facts"]], [["Ingredients", "Honey"]])
