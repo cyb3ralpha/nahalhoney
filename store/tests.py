@@ -218,3 +218,28 @@ class StoreTests(TestCase):
 
         self.act("delete_order", pk=o.pk)
         self.assertFalse(Order.objects.filter(pk=o.pk).exists())
+
+
+class OnlineDataTests(TestCase):
+    """The data copied to the live (Vercel) site: store_data.json and the photos in media/."""
+
+    def test_store_data_fixture_and_photos(self):
+        from django.conf import settings
+        from django.core.management import call_command
+        call_command("loaddata", "store_data", verbosity=0)
+        self.assertEqual(Product.objects.count(), 3)
+        self.assertTrue(ProductVariant.objects.exists() and HeroSlide.objects.exists())
+        for f in [p.image for p in Product.objects.all()] + [s.image for s in HeroSlide.objects.all()]:
+            self.assertTrue((settings.MEDIA_ROOT / f.name).is_file(), f.name)
+        with self.settings(DEBUG=False):
+            from importlib import reload
+            from django.urls import clear_url_caches
+            import nahalhoney.urls
+            clear_url_caches()
+            reload(nahalhoney.urls)
+            try:
+                r = self.client.get("/media/" + Product.objects.first().image.name)
+                self.assertEqual(r.status_code, 200)
+            finally:
+                clear_url_caches()
+                reload(nahalhoney.urls)

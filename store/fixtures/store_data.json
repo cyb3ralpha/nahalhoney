@@ -1,0 +1,246 @@
+[
+{
+  "model": "store.sitesettings",
+  "pk": 1,
+  "fields": {
+    "store_name": "Nahal Honey",
+    "phone": "0300 0000000",
+    "phone_2": "",
+    "whatsapp": "923000000000",
+    "email": "info@nahalhoney.com",
+    "address": "Peshawar, Pakistan",
+    "support_hours": "",
+    "facebook": "",
+    "instagram": "",
+    "tiktok": "",
+    "home_seo_title": "Nahal Honey | Sidr (Beri), Phulai & Palosa Honey Pakistan",
+    "home_meta_description": "Buy Sidr (Beri), Phulai and Palosa honey online from Nahal Honey, Peshawar. 250g, 500g & 1kg jars at current prices. Cash on Delivery across Pakistan.",
+    "default_delivery_charge": 150,
+    "free_delivery_over": 10000,
+    "happy_customers": "",
+    "rating": ""
+  }
+},
+{
+  "model": "store.category",
+  "pk": 1,
+  "fields": {
+    "name": "Honey",
+    "display_order": 1
+  }
+},
+{
+  "model": "store.category",
+  "pk": 2,
+  "fields": {
+    "name": "cybersquad",
+    "display_order": 0
+  }
+},
+{
+  "model": "store.category",
+  "pk": 3,
+  "fields": {
+    "name": "dates",
+    "display_order": 3
+  }
+},
+{
+  "model": "store.product",
+  "pk": 1,
+  "fields": {
+    "name": "Sidr Honey (Beri)",
+    "urdu_name": "بیری کا شہد",
+    "category": 1,
+    "description": "Explore Nahal Sidr Honey (Beri) and compare the available jar sizes and current prices.\n\nHoney may be enjoyed with breakfast foods, in warm drinks or in recipes, according to personal preference. If you have any questions about this product, contact us before ordering.",
+    "image": "products/sidr_1kg.jpg",
+    "image_alt": "Nahal Sidr Honey (Beri) jar",
+    "ingredients": "",
+    "floral_source": "",
+    "origin": "",
+    "storage": "",
+    "display_order": 1,
+    "is_active": true,
+    "created_at": "2026-11-25T09:10:34.804Z"
+  }
+},
+{
+  "model": "store.product",
+  "pk": 2,
+  "fields": {
+    "name": "Acacia Honey (Phulai)",
+    "urdu_name": "پھلائی کا شہد",
+    "category": 1,
+    "description": "Explore Nahal Acacia Honey (Phulai) and choose the jar size that suits you.\n\nHoney may be enjoyed with breakfast foods, in warm drinks or in recipes, according to personal preference. If you have any questions about this product, contact us before ordering.",
+    "image": "products/acacia_phulai_500g.jpg",
+    "image_alt": "Nahal Acacia Honey (Phulai) jar",
+    "ingredients": "",
+    "floral_source": "",
+    "origin": "",
+    "storage": "",
+    "display_order": 2,
+    "is_active": true,
+    "created_at": "2026-11-25T09:10:34.844Z"
+  }
+},
+{
+  "model": "store.product",
+  "pk": 3,
+  "fields": {
+    "name": "Acacia Honey (Palosa)",
+    "urdu_name": "پلوسہ کا شہد",
+    "category": 1,
+    "description": "Explore Nahal Acacia Honey (Palosa), available in several jar sizes including a smaller 250g jar.\n\nHoney may be enjoyed with breakfast foods, in warm drinks or in recipes, according to personal preference. If you have any questions about this product, contact us before ordering.",
+    "image": "products/acacia_palosa_250g.jpg",
+    "image_alt": "Nahal Acacia Honey (Palosa) jar",
+    "ingredients": "",
+    "floral_source": "",
+    "origin": "",
+    "storage": "",
+    "display_order": 3,
+    "is_active": true,
+    "created_at": "2026-11-25T09:10:34.874Z"
+  }
+},
+{
+  "model": "store.productvariant",
+  "pk": 1,
+  "fields": {
+    "product": 1,
+    "weight": "500g",
+    "price": 2200,
+    "old_price": null,
+    "out_of_stock": false,
+    "display_order": 0
+  }
+},
+{
+  "model": "store.productvariant",
+  "pk": 2,
+  "fields": {
+    "product": 1,
+    "weight": "1kg",
+    "price": 4200,
+    "old_price": null,
+    "out_of_stock": false,
+    "display_order": 1
+  }
+},
+{
+  "model": "store.productvariant",
+  "pk": 3,
+  "fields": {
+    "product": 2,
+    "weight": "500g",
+    "price": 1200,
+    "old_price": null,
+    "out_of_stock": false,
+    "display_order": 0
+  }
+},
+{
+  "model": "store.productvariant",
+  "pk": 4,
+  "fields": {
+    "product": 2,
+    "weight": "1kg",
+    "price": 2300,
+    "old_price": null,
+    "out_of_stock": false,
+    "display_order": 1
+  }
+},
+{
+  "model": "store.productvariant",
+  "pk": 5,
+  "fields": {
+    "product": 3,
+    "weight": "250g",
+    "price": 700,
+    "old_price": null,
+    "out_of_stock": false,
+    "display_order": 0
+  }
+},
+{
+  "model": "store.productvariant",
+  "pk": 6,
+  "fields": {
+    "product": 3,
+    "weight": "500g",
+    "price": 1300,
+    "old_price": null,
+    "out_of_stock": false,
+    "display_order": 1
+  }
+},
+{
+  "model": "store.productvariant",
+  "pk": 7,
+  "fields": {
+    "product": 3,
+    "weight": "1kg",
+    "price": 2500,
+    "old_price": null,
+    "out_of_stock": false,
+    "display_order": 2
+  }
+},
+{
+  "model": "store.heroslide",
+  "pk": 4,
+  "fields": {
+    "title": "Explore Sidr Honey",
+    "description": "Compare jar sizes and current prices for Nahal Sidr Honey and order online with Cash on Delivery.",
+    "image": "slides/slide_1_JirgVZK.jpg",
+    "display_order": 0,
+    "is_active": true
+  }
+},
+{
+  "model": "store.heroslide",
+  "pk": 5,
+  "fields": {
+    "title": "Light & Golden Acacia",
+    "description": "Browse Nahal Acacia honey varieties and choose the jar size that suits you.",
+    "image": "slides/slide_2_8ehmXXr.jpg",
+    "display_order": 1,
+    "is_active": true
+  }
+},
+{
+  "model": "store.heroslide",
+  "pk": 6,
+  "fields": {
+    "title": "Delivered Across Pakistan",
+    "description": "Order online and pay when your honey arrives, with Cash on Delivery nationwide.",
+    "image": "slides/slide_3_KdFzXXp.jpg",
+    "display_order": 2,
+    "is_active": true
+  }
+},
+{
+  "model": "store.review",
+  "pk": 7,
+  "fields": {
+    "name": "abdullah",
+    "city": "haripur",
+    "rating": 5,
+    "text": "the taste was good and real honey",
+    "is_published": true,
+    "created_at": "2026-11-25T13:45:59.803Z"
+  }
+},
+{
+  "model": "store.review",
+  "pk": 15,
+  "fields": {
+    "name": "xevion",
+    "city": "Haripur",
+    "rating": 5,
+    "text": "i love it and the tsate was fantastic",
+    "is_published": true,
+    "created_at": "2026-11-26T05:34:42.937Z"
+  }
+}
+]

@@ -31,6 +31,15 @@ def _prepare_online_database():
     except Exception as exc:  # another server may be migrating at the same moment
         print(f'migrate skipped: {exc}')
 
+    # First start on an empty online database: copy in the products, prices, slides,
+    # reviews and settings exported from the local site (store/fixtures/store_data.json).
+    try:
+        from store.models import Category, HeroSlide, Product
+        if not (Product.objects.exists() or Category.objects.exists() or HeroSlide.objects.exists()):
+            call_command('loaddata', 'store_data', verbosity=0)
+    except Exception as exc:  # another server may be loading it at the same moment
+        print(f'store data not loaded: {exc}')
+
     username = os.environ.get('DASHBOARD_ADMIN_USERNAME')
     password = os.environ.get('DASHBOARD_ADMIN_PASSWORD')
     if username and password:

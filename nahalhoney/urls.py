@@ -3,6 +3,7 @@ from django.conf import settings
 from django.conf.urls.static import static
 from django.urls import path, re_path
 from django.views.generic import RedirectView
+from django.views.static import serve
 
 from store import views
 
@@ -20,3 +21,7 @@ urlpatterns = [
 
 if settings.DEBUG:
     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+else:
+    # Online (Vercel) there is no separate file server: Django serves the product and
+    # slide photos that are kept in the repo's media/ folder.
+    urlpatterns += [re_path(r"^media/(?P<path>.+)$", serve, {"document_root": settings.MEDIA_ROOT})]
