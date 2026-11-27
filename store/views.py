@@ -14,7 +14,7 @@ from django.db import transaction
 from django.utils.html import escape
 from django.db.models import Count, ProtectedError, Q, Sum
 from django.forms import inlineformset_factory
-from django.http import HttpResponse, JsonResponse
+from django.http import FileResponse, Http404, HttpResponse, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.templatetags.static import static
 from django.urls import reverse
@@ -295,6 +295,19 @@ def sitemap(request):
                         'xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">'
                         f"<url><loc>{escape(url)}/</loc>{tags}</url></urlset>",
                         content_type="application/xml")
+
+
+def media_file(request, path):
+    """Pictures on the live site: dashboard uploads from the database, others from media/."""
+    import mimetypes
+    from django.core.files.storage import default_storage
+    try:
+        f = default_storage.open(path)
+    except Exception:
+        raise Http404("Picture not found")
+    response = FileResponse(f, content_type=mimetypes.guess_type(path)[0] or "application/octet-stream")
+    response["Cache-Control"] = "public, max-age=604800"  # a week; new uploads get new names
+    return response
 
 
 def robots(request):

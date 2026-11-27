@@ -221,6 +221,22 @@ class Review(models.Model):
         return f"{self.name} ({self.rating}★)"
 
 
+class StoredFile(models.Model):
+    """A picture uploaded on the live site, kept in the database (see store/storage.py)."""
+
+    name = models.CharField(max_length=255, unique=True)
+    content = models.BinaryField()
+    size = models.PositiveIntegerField(default=0)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def save(self, *args, **kwargs):
+        self.size = len(self.content or b"")
+        super().save(*args, **kwargs)
+
+    def __str__(self):
+        return self.name
+
+
 def delivery_charge_for(lines, subtotal, settings=None):
     """Same rule as the storefront cart: free over the threshold, otherwise the
     highest of the default charge and any matching category+weight rate."""

@@ -97,6 +97,16 @@ CREATE TABLE `django_content_type` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `store_storedfile` (
+  `id` bigint(20) NOT NULL AUTO_INCREMENT,
+  `name` varchar(255) NOT NULL,
+  `content` longblob NOT NULL,
+  `size` int(10) unsigned NOT NULL CHECK (`size` >= 0),
+  `created_at` datetime(6) NOT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `name` (`name`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 CREATE TABLE `django_migrations` (
   `id` bigint(20) NOT NULL AUTO_INCREMENT,
   `app` varchar(255) NOT NULL,
@@ -276,5 +286,6 @@ INSERT INTO `django_migrations` VALUES (16,'auth','0011_update_proxy_permissions
 INSERT INTO `django_migrations` VALUES (17,'auth','0012_alter_user_first_name_max_length','2026-11-25 09:00:34.644714');
 INSERT INTO `django_migrations` VALUES (18,'sessions','0001_initial','2026-11-25 09:00:34.692197');
 INSERT INTO `django_migrations` VALUES (27,'store','0001_initial','2026-11-26 03:10:15.543714');
+INSERT INTO `django_migrations` VALUES (28,'store','0002_stored_file','2026-11-27 00:00:00.000000');
 
 SET FOREIGN_KEY_CHECKS = 1;

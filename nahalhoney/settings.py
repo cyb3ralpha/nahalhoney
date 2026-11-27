@@ -167,6 +167,12 @@ WHITENOISE_USE_FINDERS = True
 
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
+if ON_VERCEL:
+    # Vercel can't keep uploaded files, so dashboard picture uploads are saved in the database.
+    STORAGES = {
+        'default': {'BACKEND': 'store.storage.DatabaseStorage'},
+        'staticfiles': {'BACKEND': 'django.contrib.staticfiles.storage.StaticFilesStorage'},
+    }
 
 # Final production address, e.g. https://nahalhoney.com — used for canonical URLs, sitemap and schema.
 SITE_URL = os.environ.get('SITE_URL', '')

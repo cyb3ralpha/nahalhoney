@@ -220,8 +220,22 @@ class StoreTests(TestCase):
         self.assertFalse(Order.objects.filter(pk=o.pk).exists())
 
 
+DB_STORAGE = {"default": {"BACKEND": "store.storage.DatabaseStorage"},
+              "staticfiles": {"BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage"}}
+
+
 class OnlineDataTests(TestCase):
-    """The data copied to the live (Vercel) site: store_data.json and the photos in media/."""
+    """The live (Vercel) site: store_data.json, the photos in media/ and pictures kept in the database."""
+
+    def live_urls(self):
+        """Load the URL list as it is with DEBUG off (pictures served by store.views.media_file)."""
+        from importlib import reload
+        from django.urls import clear_url_caches
+        import nahalhoney.urls
+        clear_url_caches()
+        with self.settings(DEBUG=False):
+            reload(nahalhoney.urls)
+        self.addCleanup(lambda: (clear_url_caches(), reload(nahalhoney.urls)))
 
     def test_store_data_fixture_and_photos(self):
         from django.conf import settings
@@ -231,15 +245,27 @@ class OnlineDataTests(TestCase):
         self.assertTrue(ProductVariant.objects.exists() and HeroSlide.objects.exists())
         for f in [p.image for p in Product.objects.all()] + [s.image for s in HeroSlide.objects.all()]:
             self.assertTrue((settings.MEDIA_ROOT / f.name).is_file(), f.name)
-        with self.settings(DEBUG=False):
-            from importlib import reload
-            from django.urls import clear_url_caches
-            import nahalhoney.urls
-            clear_url_caches()
-            reload(nahalhoney.urls)
-            try:
-                r = self.client.get("/media/" + Product.objects.first().image.name)
-                self.assertEqual(r.status_code, 200)
-            finally:
-                clear_url_caches()
-                reload(nahalhoney.urls)
+        self.live_urls()
+        self.assertEqual(self.client.get("/media/" + Product.objects.first().image.name).status_code, 200)
+
+    @override_settings(STORAGES=DB_STORAGE)
+    def test_dashboard_upload_saved_in_database(self):
+        from .models import StoredFile
+        self.live_urls()
+        User.objects.create_user("owner", password="pw-12345!", is_staff=True)
+        self.client.login(username="owner", password="pw-12345!")
+        cat = Category.objects.create(name="Honey")
+        self.client.post("/dashboard/", {
+            "action": "save_product", "pk": "", "name": "Sidr Honey", "urdu_name": "", "category": cat.pk,
+            "display_order": 1, "description": "", "is_active": "on", "image": gif("new.gif"),
+            "v-TOTAL_FORMS": 1, "v-INITIAL_FORMS": 0, "v-MIN_NUM_FORMS": 1, "v-MAX_NUM_FORMS": 1000,
+            "v-0-weight": "1kg", "v-0-price": 4200, "v-0-display_order": 0})
+        p = Product.objects.get()
+        self.assertTrue(StoredFile.objects.filter(name=p.image.name).exists())
+        r = self.client.get(p.image.url)
+        self.assertEqual((r.status_code, r["Content-Type"]), (200, "image/gif"))
+        self.assertEqual(b"".join(r.streaming_content), PIXEL)
+        self.assertEqual(self.client.get("/dashboard/", {"tab": "products"}).status_code, 200)  # reads its size
+        self.assertEqual(self.client.get("/media/products/sidr_1kg.jpg").status_code, 200)  # repo photo
+        self.assertEqual(self.client.get("/media/../manage.py").status_code, 404)
+        self.assertEqual(self.client.get("/media/products/missing.jpg").status_code, 404)
